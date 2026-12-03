@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="en" id="html-root">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="people.title">Yun-Tsui Chang — BEiLM Research Lab</title>
+<style>
+  /* Reuse the same design tokens from main site */
+  @import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+  :root {
+    --forest: #1F4D3A;
+    --forest-2: #2D6951;
+    --ocean: #0F6E7C;
+    --jade: #2A9D8F;
+    --paper: #F4F7F2;
+    --rule: #CFDCD4;
+    --dark: #0B2620;
+    --mint: #E8F0EC;
+    --jade-bright: #4ECDC4;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--paper);
+    color: var(--forest);
+    font-family: 'Archivo', system-ui, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+
+  /* ============ NAV ============ */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(244, 247, 242, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--rule);
+    padding: 18px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-orbital { width: 34px; height: 34px; }
+  .brand-text { height: 24px; width: auto; display: block; }
+
+  nav ul { display: flex; gap: 32px; list-style: none; align-items: center; }
+  nav a {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--forest); transition: color 0.18s;
+  }
+  nav a:hover { color: var(--jade); }
+  nav a.active { color: var(--jade); }
+
+  /* Dropdown */
+  .has-dropdown { position: relative; }
+  .nav-trigger { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+  .nav-trigger .caret { font-size: 8px; color: var(--ocean); transition: transform 0.2s, color 0.2s; line-height: 1; }
+  .has-dropdown:hover .nav-trigger .caret { color: var(--jade); transform: translateY(1px); }
+  .dropdown {
+    position: absolute; top: calc(100% + 14px); left: 50%;
+    transform: translateX(-50%) translateY(-6px);
+    min-width: 200px; background: white;
+    border: 0.5px solid var(--rule);
+    box-shadow: 0 8px 24px -8px rgba(31, 77, 58, 0.12);
+    padding: 8px 0;
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+  }
+  .has-dropdown:hover .dropdown,
+  .has-dropdown:focus-within .dropdown {
+    opacity: 1; visibility: visible;
+    transform: translateX(-50%) translateY(0);
+    pointer-events: auto;
+  }
+  .has-dropdown::after {
+    content: ''; position: absolute; top: 100%; left: 0; right: 0;
+    height: 14px; pointer-events: none;
+  }
+  .has-dropdown:hover::after { pointer-events: auto; }
+  .dropdown a {
+    display: block; padding: 9px 22px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--forest); white-space: nowrap;
+    transition: background 0.15s, color 0.15s;
+  }
+  .dropdown a.active { color: var(--jade); }
+  .dropdown a:hover { background: var(--mint); color: var(--jade); }
+
+  /* Lang toggle */
+  .lang-toggle {
+    background: transparent; border: 1px solid var(--rule); padding: 6px 10px;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em;
+    color: var(--forest); cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+    transition: border-color 0.18s;
+  }
+  .lang-toggle:hover { border-color: var(--jade); }
+  .lang-toggle .lang-sep { color: var(--rule); }
+  html[lang="en"] .lang-toggle .lang-en { color: var(--jade); font-weight: 700; }
+  html[lang="en"] .lang-toggle .lang-zh { color: var(--rule); }
+  html[lang="zh-Hant"] .lang-toggle .lang-zh { color: var(--jade); font-weight: 700; }
+  html[lang="zh-Hant"] .lang-toggle .lang-en { color: var(--rule); }
+
+  /* ============ CONTAINER ============ */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 48px;
+  }
+
+  section { padding: 80px 0; }
+  section + section { border-top: 1px solid var(--rule); }
+
+  /* ============ HERO / PROFILE HEAD ============ */
+  .profile-hero { padding-top: 160px; }
+  .profile-grid {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+  .profile-photo-wrap { position: relative; }
+  .profile-photo {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border: 1px solid var(--rule);
+    background: var(--mint);
+    filter: saturate(0.95);
+  }
+  .profile-photo-tag {
+    position: absolute;
+    top: 16px; left: 16px;
+    background: var(--jade);
+    color: white;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+  }
+
+  .profile-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--ocean);
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 28px;
+  }
+  .profile-meta::before {
+    content: ''; width: 32px; height: 1px; background: var(--ocean);
+  }
+
+  .profile-name {
+    font-weight: 800;
+    font-size: 64px;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    color: var(--forest);
+    margin-bottom: 12px;
+  }
+  .profile-name-cn {
+    font-family: 'Archivo', 'PingFang TC', 'Noto Sans TC', system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 28px;
+    color: var(--ocean);
+    letter-spacing: 0.05em;
+    margin-bottom: 24px;
+    line-height: 1.2;
+  }
+
+  .profile-title {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 500;
+    font-size: 18px;
+    color: var(--forest);
+    line-height: 1.4;
+    margin-bottom: 32px;
+  }
+  .profile-title em { color: var(--jade); font-style: normal; font-weight: 700; }
+
+  .profile-bio {
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--forest-2);
+    margin-bottom: 32px;
+    max-width: 60ch;
+  }
+
+  .profile-links {
+    display: flex; gap: 14px; flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .profile-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 9px 16px;
+    border: 1px solid var(--rule);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--forest);
+    transition: border-color 0.18s, color 0.18s;
+  }
+  .profile-link:hover { border-color: var(--jade); color: var(--jade); }
+  .profile-link svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+  /* ============ SECTION HEADER ============ */
+  .section-header { margin-bottom: 48px; }
+  .section-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--jade);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-weight: 800;
+    font-size: 38px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--forest);
+    max-width: 26ch;
+  }
+  .section-title em { color: var(--jade); font-style: normal; }
+
+  /* ============ EXPERTISE ============ */
+  .expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .expertise-card {
+    background: white;
+    border: 1px solid var(--rule);
+    padding: 28px 28px 32px;
+    position: relative;
+    transition: border-color 0.18s, transform 0.18s;
+  }
+  .expertise-card:hover {
+    border-color: var(--jade);
+    transform: translateY(-2px);
+  }
+  .expertise-num {
+    position: absolute;
+    top: 24px; right: 28px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--ocean);
+  }
+  .expertise-name {
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--forest);
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    margin-bottom: 10px;
+    margin-right: 60px;
+  }
+  .expertise-desc {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--forest-2);
+  }
+
+  /* ============ TIMELINE ============ */
+  .timeline { display: flex; flex-direction: column; }
+  .tl-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 40px;
+    padding: 28px 0;
+    border-top: 1px solid var(--rule);
+  }
+  .tl-item:first-child { border-top: 0; padding-top: 0; }
+  .tl-period {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    color: var(--ocean);
+    padding-top: 4px;
+  }
+  .tl-content h4 {
+    font-weight: 700;
+    font-size: 19px;
+    color: var(--forest);
+    line-height: 1.3;
+    letter-spacing: -0.005em;
+    margin-bottom: 4px;
+  }
+  .tl-content h4 em {
+    color: var(--jade);
+    font-style: normal;
+  }
+  .tl-org {
+    font-family: 'Archivo', sans-serif;
+    font-size: 14px;
+    color: var(--forest-2);
+    margin-bottom: 6px;
+  }
+  .tl-detail {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ocean);
+  }
+  .tl-current-tag {
+    display: inline-block;
+    background: var(--jade);
+    color: white;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    padding: 2px 8px;
+    margin-left: 10px;
+    vertical-align: middle;
+  }
+
+  /* ============ CONTACT BLOCK ============ */
+  .contact-block {
+    background: white;
+    border: 1px solid var(--rule);
+    padding: 40px 48px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  .contact-item h5 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--ocean);
+    margin-bottom: 8px;
+  }
+  .contact-item p, .contact-item a {
+    font-size: 15px;
+    color: var(--forest);
+    line-height: 1.45;
+    word-break: break-word;
+  }
+  .contact-item a { color: var(--jade); transition: color 0.18s; }
+  .contact-item a:hover { color: var(--forest); }
+
+  /* ============ BACK LINK ============ */
+  .back-section { padding: 40px 0 64px; }
+  .back-link {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--jade);
+    border-bottom: 1px solid var(--rule);
+    transition: border-color 0.18s;
+  }
+  .back-link:hover { border-color: var(--jade); }
+
+  /* ============ FOOTER ============ */
+  footer {
+    background: var(--dark);
+    color: var(--mint);
+    padding: 80px 48px 40px;
+    margin-top: 80px;
+  }
+  .footer-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1.8fr 1fr;
+    gap: 48px;
+    margin-bottom: 64px;
+  }
+  .footer-brand .footer-orbital { width: 80px; height: 80px; margin-bottom: 16px; }
+  .footer-brand .footer-wordmark { height: 48px; width: auto; display: block; margin-top: 14px; margin-bottom: 8px; }
+  .footer-brand h3 {
+    font-weight: 800;
+    font-size: 24px;
+    color: var(--mint);
+    letter-spacing: -0.01em;
+    margin-bottom: 12px;
+  }
+  .footer-brand h3 em { color: var(--jade-bright); font-style: normal; }
+  .footer-brand p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: rgba(232, 240, 236, 0.65);
+    max-width: 32ch;
+  }
+  .footer-col h4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--jade-bright);
+    margin-bottom: 18px;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li, .footer-col a {
+    font-size: 14px;
+    line-height: 2;
+    color: var(--mint);
+    transition: color 0.18s;
+  }
+  .footer-col a:hover { color: var(--jade-bright); }
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 32px;
+    border-top: 0.5px solid rgba(232, 240, 236, 0.15);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(232, 240, 236, 0.45);
+  }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 920px) {
+    nav { padding: 14px 24px; flex-wrap: wrap; }
+    nav ul { gap: 18px; }
+    section, .container { padding-left: 24px; padding-right: 24px; }
+    .profile-hero { padding-top: 130px; }
+    .profile-grid { grid-template-columns: 1fr; gap: 36px; }
+    .profile-photo-wrap { max-width: 320px; }
+    .profile-name { font-size: 48px; }
+    .profile-name-cn { font-size: 24px; }
+    .section-title { font-size: 28px; }
+    .expertise-grid { grid-template-columns: 1fr; }
+    .tl-item { grid-template-columns: 1fr; gap: 6px; }
+    .tl-period { padding-top: 0; }
+    .contact-block { grid-template-columns: 1fr; gap: 22px; padding: 28px 28px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  }
+  /* ============ FOOTER LAYOUT ============
+   * Brand sits on its own row; the five link columns share the full width
+   * (Teaching gets extra room for the course names). */
+  .footer-brand {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    column-gap: 28px;
+    align-items: center;
+    padding-bottom: 40px;
+    border-bottom: 0.5px solid rgba(232, 240, 236, 0.15);
+  }
+  .footer-brand > :nth-child(1),
+  .footer-brand > :nth-child(2) { grid-row: span 2; margin: 0; }
+  .footer-brand > :nth-child(1) { width: 64px; height: 64px; }
+  .footer-brand h3 { align-self: end; margin: 0 0 4px; }
+  .footer-brand p { align-self: start; max-width: 60ch; }
+  @media (max-width: 900px) {
+    .footer-brand { display: block; }
+    .footer-brand > :nth-child(2) { margin: 14px 0 8px; }
+    .footer-brand h3 { margin-bottom: 12px; }
+  }
+  /* ============ PROFILE PAGE: COMPACT LAYOUT ============ */
+  section { padding: 56px 0; }
+  .section-header { margin-bottom: 32px; }
+  .profile-hero { padding-top: 120px; }
+  .profile-grid { grid-template-columns: 240px 1fr; gap: 48px; }
+  .profile-meta { margin-bottom: 20px; }
+  .profile-name { font-size: 52px; }
+  .profile-name-cn { margin-bottom: 18px; }
+  .profile-title { margin-bottom: 22px; }
+  .profile-bio { margin-bottom: 24px; }
+  .expertise-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+  .expertise-card { display: flex; flex-direction: column; padding: 24px 24px 22px; }
+  .expertise-name { font-size: 20px; }
+  .expertise-desc { flex: 1; }
+  .expertise-more {
+    margin-top: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--jade);
+  }
+  .tl-item { grid-template-columns: 160px 1fr; gap: 32px; padding: 18px 0; }
+  .contact-block { padding: 32px 40px; }
+  .back-section { padding: 24px 0 48px; }
+  @media (max-width: 920px) {
+    section { padding: 44px 0; }
+    .profile-hero { padding-top: 110px; }
+    .profile-grid { grid-template-columns: 1fr; gap: 28px; }
+    .profile-photo-wrap { max-width: 160px; }
+    .profile-name { font-size: 40px; }
+    .tl-item { grid-template-columns: 1fr; gap: 6px; }
+    .contact-block { padding: 24px; }
+  }
+  /* ============ MOBILE NAV (shared) ============ */
+  nav ul.nav-main { margin-left: auto; }
+  .nav-actions { display: flex; align-items: center; gap: 12px; margin-left: 32px; }
+  .nav-burger { display: none; }
+  @media (max-width: 920px) {
+    nav { padding: 12px 20px; flex-wrap: nowrap; }
+    .nav-actions { margin-left: auto; gap: 10px; }
+    .lang-toggle { padding: 8px 12px; font-size: 12px; }
+    .nav-burger {
+      display: inline-flex; flex-direction: column; justify-content: center; gap: 5px;
+      width: 40px; height: 36px; padding: 0 9px;
+      background: transparent; border: 1px solid var(--rule); cursor: pointer;
+    }
+    .nav-burger span { display: block; height: 1.5px; background: var(--forest); transition: transform 0.2s, opacity 0.2s; }
+    nav.nav-open .nav-burger span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    nav.nav-open .nav-burger span:nth-child(2) { opacity: 0; }
+    nav.nav-open .nav-burger span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+    nav ul.nav-main { display: none !important; }
+    nav.nav-open ul.nav-main {
+      display: block !important;
+      position: absolute; top: 100%; left: 0; right: 0;
+      margin: 0; padding: 8px 20px 20px;
+      background: var(--paper, #F4F7F2);
+      border-bottom: 1px solid var(--rule);
+      box-shadow: 0 12px 24px -12px rgba(31, 77, 58, 0.25);
+      max-height: calc(100vh - 60px); overflow-y: auto;
+    }
+    nav.nav-open ul.nav-main > li { display: block; padding: 12px 0; border-bottom: 0.5px solid var(--rule); }
+    nav.nav-open ul.nav-main > li:last-child { border-bottom: 0; }
+    nav.nav-open .nav-trigger { font-size: 10px; color: var(--ocean); }
+    nav.nav-open .nav-trigger[href="#"] { pointer-events: none; }
+    nav.nav-open .nav-trigger .caret { display: none; }
+    nav.nav-open ul.nav-main > li > a:not(.nav-trigger) { display: block; font-size: 13px; padding: 4px 0; }
+    nav.nav-open .has-dropdown .dropdown,
+    nav.nav-open .has-dropdown:hover .dropdown {
+      display: block !important; position: static !important; transform: none !important;
+      opacity: 1 !important; visibility: visible !important; pointer-events: auto !important;
+      min-width: 0; background: transparent; border: 0; box-shadow: none; padding: 4px 0 0;
+    }
+    nav.nav-open .dropdown a {
+      padding: 9px 0; font-size: 13px; letter-spacing: 0.06em; text-transform: none;
+      white-space: normal; background: transparent;
+    }
+    nav.nav-open .has-dropdown::after { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav>
+  <div class="brand">
+    <a href="index.html" style="display: flex; align-items: center; gap: 12px;">
+      <svg class="brand-orbital" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+        <ellipse cx="100" cy="115" rx="82" ry="22" fill="none" stroke="#1F4D3A" stroke-width="2.8"/>
+        <ellipse cx="100" cy="115" rx="58" ry="16" fill="none" stroke="#1F4D3A" stroke-width="2.8"/>
+        <ellipse cx="100" cy="115" rx="34" ry="10" fill="none" stroke="#1F4D3A" stroke-width="2.8"/>
+        <g transform="translate(62, 51)">
+          <rect fill="#1F4D3A" x="0" y="0" width="10" height="10"/>
+          <rect fill="#1F4D3A" x="22" y="0" width="10" height="10"/>
+          <rect fill="#1F4D3A" x="44" y="0" width="10" height="10"/>
+          <rect fill="#2A9D8F" x="66" y="0" width="10" height="10"/>
+          <rect fill="#1F4D3A" x="0" y="16" width="10" height="48"/>
+          <rect fill="#1F4D3A" x="22" y="16" width="10" height="48"/>
+          <rect fill="#1F4D3A" x="44" y="16" width="10" height="48"/>
+          <rect fill="#1F4D3A" x="66" y="16" width="10" height="48"/>
+          <rect fill="#0F6E7C" x="0" y="24" width="76" height="4"/>
+        </g>
+      </svg>
+      <svg class="brand-text" xmlns="http://www.w3.org/2000/svg" viewBox="0 37 400 103" preserveAspectRatio="xMidYMid meet">
+        <text x="0" y="140" style="font-family:'Archivo',sans-serif; font-weight:800; font-size:130px; letter-spacing:-0.03em;">
+          <tspan fill="#1F4D3A">BE</tspan><tspan fill="#2A9D8F">ı</tspan><tspan fill="#1F4D3A">LM</tspan>
+        </text>
+        <rect x="188.045" y="42.500" width="7.904" height="7.904" fill="#1F4D3A"/>
+        <rect x="200.941" y="42.500" width="7.904" height="7.904" fill="#1F4D3A"/>
+        <rect x="188.045" y="55.396" width="7.904" height="7.904" fill="#1F4D3A"/>
+        <rect x="200.941" y="55.396" width="7.904" height="7.904" fill="#2A9D8F"/>
+      </svg>
+    </a>
+  </div>
+  <ul class="nav-main">
+    <li class="has-dropdown">
+      <a href="#" class="nav-trigger" data-i18n="nav.news" data-i18n-html>News <span class="caret">▾</span></a>
+      <div class="dropdown">
+        <a href="news-events.html" data-i18n="nav.news.events">Events</a>
+        <a href="news-talks.html" data-i18n="nav.news.talks">Talks</a>
+      </div>
+    </li>
+    <li class="has-dropdown">
+      <a href="#" class="nav-trigger" data-i18n="nav.lab" data-i18n-html>Lab <span class="caret">▾</span></a>
+      <div class="dropdown">
+        <a href="overview.html" data-i18n="nav.lab.overview">Overview</a>
+        <a href="people.html" class="active" data-i18n="nav.lab.people">People</a>
+        <a href="projects.html" data-i18n="nav.lab.projects">Projects</a>
+        <a href="publications.html" data-i18n="nav.lab.publications">Publications</a>
+      </div>
+    </li>
+    <li class="has-dropdown">
+      <a href="#" class="nav-trigger" data-i18n="nav.research" data-i18n-html>Research <span class="caret">▾</span></a>
+      <div class="dropdown">
+        <a href="research-bimai.html" data-i18n="nav.research.bimai">BIM-AI Project Assistant</a>
+        <a href="research-csh.html" data-i18n="nav.research.csh">CSH Knowledge Base</a>
+        <a href="research-hpb.html" data-i18n="nav.research.hpb">HPB Design Tool</a>
+        <a href="research-nzr.html" data-i18n="nav.research.nzr">NZR City Platform</a>
+        <a href="research-sdgs.html" data-i18n="nav.research.sdgs">SDGs Campus Twin</a>
+      </div>
+    </li>
+    <li class="has-dropdown">
+      <a href="teaching.html" class="nav-trigger" data-i18n="nav.teaching" data-i18n-html>Teaching <span class="caret">▾</span></a>
+      <div class="dropdown">
+        <a href="teaching-bim.html" data-i18n="nav.teaching.bim">BIM Fundamental / Implementation Practice</a>
+        <a href="teaching-ai-bim.html" data-i18n="nav.teaching.aibim">BIM-AI for Architectural / Interior Design</a>
+        <a href="teaching-building-standards.html" data-i18n="nav.teaching.standards">Green, Circular and WELL Building Standard</a>
+        <a href="teaching-gbim.html" data-i18n="nav.teaching.gbim">Green Building Information Management</a>
+        <a href="teaching-digital-twin.html" data-i18n="nav.teaching.dt">Digital Twin for the Built Environment</a>
+      </div>
+    </li>
+    <li><a href="index.html#contact" data-i18n="nav.contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="lang-toggle" id="lang-toggle" aria-label="Switch language" type="button">
+      <span class="lang-en">EN</span>
+      <span class="lang-sep">/</span>
+      <span class="lang-zh">中</span>
+    </button>
+    <button class="nav-burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- ============ PROFILE HERO ============ -->
+<section class="profile-hero">
+  <div class="container">
+    <div class="profile-grid">
+      <div class="profile-photo-wrap">
+        <img class="profile-photo" src="yuntsui-chang.jpg" width="799" height="1200" alt="Yun-Tsui Chang">
+        <span class="profile-photo-tag" data-i18n="people.photo.tag">Director</span>
+      </div>
+      <div>
+        <div class="profile-meta" data-i18n="people.meta">Lab Director · Principal Investigator</div>
+        <h1 class="profile-name" data-i18n="people.name">Yun-Tsui Chang</h1>
+        <div class="profile-name-cn" data-i18n="people.name.cn">張芸翠</div>
+        <p class="profile-title" data-i18n="people.title.line" data-i18n-html>Assistant Professor, <em>College of Architecture, Feng Chia University</em><br>Founder &amp; Director, <em>BEiLM Research Lab</em></p>
+        <p class="profile-bio" data-i18n="people.bio">Architect, urban planner, and computational design researcher working at the intersection of building informatics, sustainability, and lifecycle thinking. Trained across architecture (NCKU), urban planning (UCL Bartlett), and civil engineering (NTU), with a decade of practice in green building certification and sustainable design. The lab she founded — BEiLM — investigates how informatics, intelligence, industrialization, and integration transform the way we design, operate, and regenerate the built environment.</p>
+
+        <div class="profile-links">
+          <a class="profile-link" href="mailto:yuntchang@fcu.edu.tw">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span>Email</span>
+          </a>
+          <a class="profile-link" href="https://www.researchgate.net/profile/Yun-Tsui-Chang" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span>ResearchGate</span>
+          </a>
+          <a class="profile-link" href="https://scholar.google.com/citations?user=3HGdfokAAAAJ&hl=zh-TW" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            <span>Google Scholar</span>
+          </a>
+          <a class="profile-link" href="https://orcid.org/0000-0003-1515-4187" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="8.5" y1="10" x2="8.5" y2="17"/><circle cx="8.5" cy="7" r="0.6" fill="currentColor"/><path d="M12 10v7h1.8a3.5 3.5 0 0 0 0-7z"/></svg>
+            <span>ORCID</span>
+          </a>
+          <a class="profile-link" href="https://www.linkedin.com/in/yuntsui-chang/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.59 0 4.26 2.36 4.26 5.43v6.31zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+            <span>LinkedIn</span>
+          </a>
+          <a class="profile-link" href="https://github.com/ytchang1988" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            <span>GitHub</span>
+          </a>
+          <a class="profile-link" href="publications.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            <span data-i18n="people.link.pubs">Publications</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERTISE ============ -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number" data-i18n="people.expertise.number">01 / Research Expertise</div>
+      <h2 class="section-title" data-i18n="people.expertise.title" data-i18n-html>Five <em>research foci</em>, one connected practice.</h2>
+    </div>
+    <div class="expertise-grid">
+      <a class="expertise-card" href="research-bimai.html">
+        <span class="expertise-num">01</span>
+        <h3 class="expertise-name" data-i18n="people.expertise.1.name">BIM-AI Project Assistant</h3>
+        <p class="expertise-desc" data-i18n="people.expertise.1.desc">An AI assistant for BIM-based projects — supporting design checking, generative design, cost estimation, site inspection, and risk analysis across the project lifecycle.</p>
+        <span class="expertise-more" data-i18n="people.expertise.more">Explore →</span>
+      </a>
+      <a class="expertise-card" href="research-csh.html">
+        <span class="expertise-num">02</span>
+        <h3 class="expertise-name" data-i18n="people.expertise.2.name">CSH Knowledge Base</h3>
+        <p class="expertise-desc" data-i18n="people.expertise.2.desc">A knowledge base for circular social housing — linking building circularity, embodied carbon, and maintenance records back to the decisions made at the design stage.</p>
+        <span class="expertise-more" data-i18n="people.expertise.more">Explore →</span>
+      </a>
+      <a class="expertise-card" href="research-hpb.html">
+        <span class="expertise-num">03</span>
+        <h3 class="expertise-name" data-i18n="people.expertise.3.name">HPB Design Tool</h3>
+        <p class="expertise-desc" data-i18n="people.expertise.3.desc">A computational design tool for architects and engineers — bringing performance-aware decision-making into early design stages.</p>
+        <span class="expertise-more" data-i18n="people.expertise.more">Explore →</span>
+      </a>
+      <a class="expertise-card" href="research-nzr.html">
+        <span class="expertise-num">04</span>
+        <h3 class="expertise-name" data-i18n="people.expertise.4.name">NZR City Platform</h3>
+        <p class="expertise-desc" data-i18n="people.expertise.4.desc">A city-scale platform for tracking, simulating, and accelerating the path to a net-zero, resilient built environment.</p>
+        <span class="expertise-more" data-i18n="people.expertise.more">Explore →</span>
+      </a>
+      <a class="expertise-card" href="research-sdgs.html">
+        <span class="expertise-num">05</span>
+        <h3 class="expertise-name" data-i18n="people.expertise.5.name">SDGs Campus Twin</h3>
+        <p class="expertise-desc" data-i18n="people.expertise.5.desc">A digital twin of the campus, structured around the UN Sustainable Development Goals — turning daily operations into measurable progress.</p>
+        <span class="expertise-more" data-i18n="people.expertise.more">Explore →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EDUCATION ============ -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number" data-i18n="people.edu.number">02 / Education</div>
+      <h2 class="section-title" data-i18n="people.edu.title" data-i18n-html>Four degrees, three <em>disciplines</em>, two countries.</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-period">2018 — 2025</div>
+        <div class="tl-content">
+          <h4 data-i18n="people.edu.phd.degree" data-i18n-html><em>Ph.D.</em> in Civil Engineering</h4>
+          <div class="tl-org" data-i18n="people.edu.phd.org">Department of Civil Engineering, National Taiwan University</div>
+          <div class="tl-detail" data-i18n="people.edu.phd.detail">Taipei, Taiwan</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-period">2014 — 2015</div>
+        <div class="tl-content">
+          <h4 data-i18n="people.edu.ucl.degree" data-i18n-html><em>M.Sc.</em> in Urban Planning</h4>
+          <div class="tl-org" data-i18n="people.edu.ucl.org">The Bartlett School of Planning, University College London</div>
+          <div class="tl-detail" data-i18n="people.edu.ucl.detail">London, United Kingdom</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-period">2010 — 2012</div>
+        <div class="tl-content">
+          <h4 data-i18n="people.edu.ms.degree" data-i18n-html><em>M.Arch.</em> in Architecture</h4>
+          <div class="tl-org" data-i18n="people.edu.ms.org">Department of Architecture, National Cheng Kung University</div>
+          <div class="tl-detail" data-i18n="people.edu.ms.detail">Tainan, Taiwan</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-period">2006 — 2010</div>
+        <div class="tl-content">
+          <h4 data-i18n="people.edu.ba.degree" data-i18n-html><em>B.Arch.</em> in Architecture</h4>
+          <div class="tl-org" data-i18n="people.edu.ba.org">Department of Architecture, National Cheng Kung University</div>
+          <div class="tl-detail" data-i18n="people.edu.ba.detail">Tainan, Taiwan</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number" data-i18n="people.exp.number">03 / Experience</div>
+      <h2 class="section-title" data-i18n="people.exp.title" data-i18n-html>From <em>practice</em> to <em>research</em>.</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-period" data-i18n="people.exp.current.period">2026 — Present</div>
+        <div class="tl-content">
+          <h4>
+            <span data-i18n="people.exp.current.role">Assistant Professor</span>
+            <span class="tl-current-tag" data-i18n="people.exp.current.tag">Current</span>
+          </h4>
+          <div class="tl-org" data-i18n="people.exp.current.org">College of Architecture, Feng Chia University</div>
+          <div class="tl-detail" data-i18n="people.exp.current.detail">Taichung, Taiwan</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-period">2016 — 2017</div>
+        <div class="tl-content">
+          <h4 data-i18n="people.exp.zhi.role">Project Associate Manager (Green Building Certification)</h4>
+          <div class="tl-org" data-i18n="people.exp.zhi.org">RCI Engineering</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-period">2012 — 2013</div>
+        <div class="tl-content">
+          <h4 data-i18n="people.exp.ncku.role">Researcher</h4>
+          <div class="tl-org" data-i18n="people.exp.ncku.org">Department of Architecture, National Cheng Kung University</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROFESSIONAL SERVICE ============ -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number" data-i18n="people.service.number">04 / Professional Service</div>
+      <h2 class="section-title" data-i18n="people.service.title" data-i18n-html>Serving the <em>community</em>.</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-period">2026</div>
+        <div class="tl-content">
+          <h4 data-i18n="people.service.hyd.title">Organizer, #HackYourDistrict 2026</h4>
+          <div class="tl-org" data-i18n="people.service.hyd.org">In partnership with TU Berlin and National Taiwan University · Feng Chia University, Oct 12–16, 2026</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-period">2026 — 2028</div>
+        <div class="tl-content">
+          <h4 data-i18n="people.service.ait.title">Member, Low-Carbon Building Promotion Group (23rd term)</h4>
+          <div class="tl-org" data-i18n="people.service.ait.org">Architectural Institute of Taiwan</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-period">2025 — 2028</div>
+        <div class="tl-content">
+          <h4 data-i18n="people.service.blm.title">Executive Secretary, Academic Research Committee (3rd term)</h4>
+          <div class="tl-org" data-i18n="people.service.blm.org">Taiwan Association of Building Lifecycle Management (BLM)</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-period" data-i18n="people.service.fe.period">2024 — Present</div>
+        <div class="tl-content">
+          <h4 data-i18n="people.service.fe.title">Member, Early-Career Researchers (ECR) Working Group</h4>
+          <div class="tl-org" data-i18n="people.service.fe.org">Future Earth Taipei</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-period">2021 — 2024</div>
+        <div class="tl-content">
+          <h4 data-i18n="people.service.tsea.title">Secretary General</h4>
+          <div class="tl-org" data-i18n="people.service.tsea.org">Taiwan Sustainable Energy &amp; Environment Professional Association (TSEA)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CERTIFICATIONS ============ -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number" data-i18n="people.cert.number">05 / Certifications</div>
+      <h2 class="section-title" data-i18n="people.cert.title" data-i18n-html>Professional <em>credentials</em>.</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-period">2022.06</div>
+        <div class="tl-content">
+          <h4 data-i18n="people.cert.iso14067.title">Greenhouse Gases – Carbon Footprint of Products Implementation Course (ISO 14067:2018)</h4>
+          <div class="tl-org" data-i18n="people.cert.iso14067.org">BSI Training Academy</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-period">2022.06</div>
+        <div class="tl-content">
+          <h4 data-i18n="people.cert.iso14064.title">Greenhouse Gas Emissions and Removals Implementation Course (ISO 14064-1:2018)</h4>
+          <div class="tl-org" data-i18n="people.cert.iso14064.org">BSI Training Academy</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-period">2021.01</div>
+        <div class="tl-content">
+          <h4 data-i18n="people.cert.iso19650.title">BIM ISO 19650-1 &amp; -2 Auditing Training Course</h4>
+          <div class="tl-org" data-i18n="people.cert.iso19650.org">BSI Training Academy</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-period">2019.01</div>
+        <div class="tl-content">
+          <h4 data-i18n="people.cert.nzeb.title">Nearly Zero-Energy Building Designer</h4>
+          <div class="tl-org" data-i18n="people.cert.nzeb.org">Industrial Technology Research Institute (ITRI)</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-period">2018.07</div>
+        <div class="tl-content">
+          <h4 data-i18n="people.cert.leed.title">LEED Green Associate</h4>
+          <div class="tl-org" data-i18n="people.cert.leed.org">U.S. Green Building Council</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-period">2018.05</div>
+        <div class="tl-content">
+          <h4 data-i18n="people.cert.breeam.title">BREEAM AP</h4>
+          <div class="tl-org" data-i18n="people.cert.breeam.org">BRE</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SELECTED HIGHLIGHTS ============ -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number" data-i18n="people.highlights.number">06 / Selected Highlights</div>
+      <h2 class="section-title" data-i18n="people.highlights.title" data-i18n-html>Recent <em>recognition</em>.</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-period">2026</div>
+        <div class="tl-content">
+          <h4 data-i18n="people.highlights.bdtsc.title">First-author paper accepted at BDTSC 2026 (Cambridge)</h4>
+          <div class="tl-org" data-i18n="people.highlights.bdtsc.org">"Ontology- and Knowledge Graph–Enabled BIM for Building Energy Digital Twins: A Review" — 2nd Building Digital Twin Scientific Conference</div>
+          <div class="tl-detail" data-i18n="people.highlights.bdtsc.detail">Conference Paper · Corresponding Author</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-period">2026</div>
+        <div class="tl-content">
+          <h4 data-i18n="people.highlights.caadria.title">First-author paper accepted at CAADRIA 2026 (Taiwan)</h4>
+          <div class="tl-org" data-i18n="people.highlights.caadria.org">"Semantic Approaches to Circular Building Practices: A Review of Knowledge Graphs and Ontologies"</div>
+          <div class="tl-detail" data-i18n="people.highlights.caadria.detail">Conference Paper · Corresponding Author</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-period">2025</div>
+        <div class="tl-content">
+          <h4 data-i18n="people.highlights.jcp.title">First-author paper in Journal of Cleaner Production</h4>
+          <div class="tl-org" data-i18n="people.highlights.jcp.org">"Development and Application of an Enhanced Building Circularity Indicator: A Pilot Study in Taiwan"</div>
+          <div class="tl-detail" data-i18n="people.highlights.jcp.detail">Q1 Journal · Corresponding Author</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number" data-i18n="people.contact.number">07 / Get in Touch</div>
+      <h2 class="section-title" data-i18n="people.contact.title" data-i18n-html>Open to <em>conversations</em>.</h2>
+    </div>
+    <div class="contact-block">
+      <div class="contact-item">
+        <h5 data-i18n="people.contact.email">Email</h5>
+        <a href="mailto:yuntchang@fcu.edu.tw">yuntchang@fcu.edu.tw</a>
+      </div>
+      <div class="contact-item">
+        <h5 data-i18n="people.contact.office">Office</h5>
+        <p data-i18n="people.contact.office.addr">College of Architecture<br>Feng Chia University<br>Taichung, Taiwan</p>
+      </div>
+      <div class="contact-item">
+        <h5 data-i18n="people.contact.collab">Collaborations</h5>
+        <p data-i18n="people.contact.collab.desc">Open to research collaborations, industry partnerships, and graduate students working at the intersection of AI, construction, and sustainability.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="back-section">
+  <div class="container">
+    <a href="people.html" class="back-link" data-i18n="people.back">← All members</a>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer id="contact">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <svg class="footer-orbital" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+        <ellipse cx="100" cy="115" rx="82" ry="22" fill="none" stroke="#E8F0EC" stroke-width="2.8"/>
+        <ellipse cx="100" cy="115" rx="58" ry="16" fill="none" stroke="#E8F0EC" stroke-width="2.8"/>
+        <ellipse cx="100" cy="115" rx="34" ry="10" fill="none" stroke="#E8F0EC" stroke-width="2.8"/>
+        <g transform="translate(62, 51)">
+          <rect fill="#E8F0EC" x="0" y="0" width="10" height="10"/>
+          <rect fill="#E8F0EC" x="22" y="0" width="10" height="10"/>
+          <rect fill="#E8F0EC" x="44" y="0" width="10" height="10"/>
+          <rect fill="#4ECDC4" x="66" y="0" width="10" height="10"/>
+          <rect fill="#E8F0EC" x="0" y="16" width="10" height="48"/>
+          <rect fill="#E8F0EC" x="22" y="16" width="10" height="48"/>
+          <rect fill="#E8F0EC" x="44" y="16" width="10" height="48"/>
+          <rect fill="#E8F0EC" x="66" y="16" width="10" height="48"/>
+          <rect fill="#4ECDC4" x="0" y="24" width="76" height="4"/>
+        </g>
+      </svg>
+      <svg class="footer-wordmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 180">
+        <text x="0" y="140" style="font-family:'Archivo',sans-serif; font-weight:800; font-size:130px; letter-spacing:-0.03em;">
+          <tspan fill="#E8F0EC">BE</tspan><tspan fill="#4ECDC4">ı</tspan><tspan fill="#E8F0EC">LM</tspan>
+        </text>
+        <rect x="188.045" y="42.500" width="7.904" height="7.904" fill="#E8F0EC"/>
+        <rect x="200.941" y="42.500" width="7.904" height="7.904" fill="#E8F0EC"/>
+        <rect x="188.045" y="55.396" width="7.904" height="7.904" fill="#E8F0EC"/>
+        <rect x="200.941" y="55.396" width="7.904" height="7.904" fill="#4ECDC4"/>
+      </svg>
+      <h3 data-i18n="footer.tagline" data-i18n-html>Let's build what's <em>next</em>.</h3>
+      <p data-i18n="footer.tagline.desc">Open to research collaborations, industry partnerships, and students curious about the intersection of AI, construction, and sustainability.</p>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer.news">News</h4>
+      <ul>
+        <li><a href="news-events.html" data-i18n="nav.news.events">Events</a></li>
+        <li><a href="news-talks.html" data-i18n="nav.news.talks">Talks</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer.lab">Lab</h4>
+      <ul>
+        <li><a href="overview.html" data-i18n="nav.lab.overview">Overview</a></li>
+        <li><a href="people.html" data-i18n="nav.lab.people">People</a></li>
+        <li><a href="projects.html" data-i18n="nav.lab.projects">Projects</a></li>
+        <li><a href="publications.html" data-i18n="nav.lab.publications">Publications</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer.research">Research</h4>
+      <ul>
+        <li><a href="research-bimai.html" data-i18n="nav.research.bimai">BIM-AI Project Assistant</a></li>
+        <li><a href="research-csh.html" data-i18n="nav.research.csh">CSH Knowledge Base</a></li>
+        <li><a href="research-hpb.html" data-i18n="nav.research.hpb">HPB Design Tool</a></li>
+        <li><a href="research-nzr.html" data-i18n="nav.research.nzr">NZR City Platform</a></li>
+        <li><a href="research-sdgs.html" data-i18n="nav.research.sdgs">SDGs Campus Twin</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer.teaching">Teaching</h4>
+      <ul>
+        <li><a href="teaching-bim.html" data-i18n="nav.teaching.bim">BIM Fundamental / Implementation Practice</a></li>
+        <li><a href="teaching-ai-bim.html" data-i18n="nav.teaching.aibim">BIM-AI for Architectural / Interior Design</a></li>
+        <li><a href="teaching-building-standards.html" data-i18n="nav.teaching.standards">Green, Circular and WELL Building Standard</a></li>
+        <li><a href="teaching-gbim.html" data-i18n="nav.teaching.gbim">Green Building Information Management</a></li>
+        <li><a href="teaching-digital-twin.html" data-i18n="nav.teaching.dt">Digital Twin for the Built Environment</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="footer.connect">Connect</h4>
+      <ul>
+        <li><a href="mailto:yuntchang@fcu.edu.tw">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/yuntsui-chang/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://www.researchgate.net/profile/Yun-Tsui-Chang" target="_blank" rel="noopener">ResearchGate</a></li>
+        <li><a href="https://scholar.google.com/citations?user=3HGdfokAAAAJ" target="_blank" rel="noopener">Google Scholar</a></li>
+        <li><a href="https://github.com/ytchang1988" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://orcid.org/0000-0003-1515-4187" target="_blank" rel="noopener">ORCID</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span data-i18n="footer.copyright">© 2026 BEiLM Research Lab</span>
+    <span data-i18n="footer.tagline.short">Built Environment · Intelligence · Lifecycle</span>
+    <span data-i18n="footer.location">Taiwan</span>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+ * BEiLM People page i18n
+ * ============================================================ */
+(function() {
+  const STORAGE_KEY = 'beilm-lang';
+  const DEFAULT_LANG = 'en';
+
+  const dict = {
+    en: {
+      'people.title': 'Yun-Tsui Chang — BEiLM Research Lab',
+
+      // Nav (shared with main site)
+      'nav.news': 'News <span class="caret">▾</span>',
+      'nav.lab': 'Lab <span class="caret">▾</span>',
+      'nav.lab.overview': 'Overview',
+      'nav.lab.people': 'People',
+      'nav.lab.publications': 'Publications',
+      'nav.lab.projects': 'Projects',
+      'nav.research': 'Research <span class="caret">▾</span>',
+      'nav.research.hpb': 'HPB Design Tool',
+      'nav.research.nzr': 'NZR City Platform',
+      'nav.research.bimai': 'BIM-AI Project Assistant',
+      'nav.research.csh': 'CSH Knowledge Base',
+      'nav.research.sdgs': 'SDGs Campus Twin',
+      'nav.teaching': 'Teaching <span class="caret">▾</span>',
+      'nav.news.events': 'Events',
+      'nav.news.talks': 'Talks',
+      'nav.teaching.bim': 'BIM Fundamental / Implementation Practice',
+      'nav.teaching.aibim': 'BIM-AI for Architectural / Interior Design',
+      'nav.teaching.standards': 'Green, Circular and WELL Building Standard',
+      'nav.teaching.gbim': 'Green Building Information Management',
+      'nav.teaching.dt': 'Digital Twin for the Built Environment',
+      'nav.contact': 'Contact',
+
+      // Profile hero
+      'people.photo.tag': 'Director',
+      'people.meta': 'Lab Director · Principal Investigator',
+      'people.name': 'Yun-Tsui Chang',
+      'people.name.cn': '張芸翠',
+      'people.title.line': 'Assistant Professor, <em>College of Architecture, Feng Chia University</em><br>Founder &amp; Director, <em>BEiLM Research Lab</em>',
+      'people.bio': 'Architect, urban planner, and computational design researcher working at the intersection of building informatics, sustainability, and lifecycle thinking. Trained across architecture (NCKU), urban planning (UCL Bartlett), and civil engineering (NTU), with a decade of practice in green building certification and sustainable design. The lab she founded — BEiLM — investigates how informatics, intelligence, industrialization, and integration transform the way we design, operate, and regenerate the built environment.',
+      'people.link.pubs': 'Publications',
+
+      // Expertise
+      'people.expertise.number': '01 / Research Expertise',
+
+      'people.expertise.1.name': 'BIM-AI Project Assistant',
+      'people.expertise.1.desc': 'An AI assistant for BIM-based projects — supporting design checking, generative design, cost estimation, site inspection, and risk analysis across the project lifecycle.',
+      'people.expertise.2.name': 'CSH Knowledge Base',
+      'people.expertise.2.desc': 'A knowledge base for circular social housing — linking building circularity, embodied carbon, and maintenance records back to the decisions made at the design stage.',
+      'people.expertise.3.name': 'HPB Design Tool',
+      'people.expertise.3.desc': 'A computational design tool for architects and engineers — bringing performance-aware decision-making into early design stages.',
+      'people.expertise.4.name': 'NZR City Platform',
+      'people.expertise.4.desc': 'A city-scale platform for tracking, simulating, and accelerating the path to a net-zero, resilient built environment.',
+      'people.expertise.5.name': 'SDGs Campus Twin',
+      'people.expertise.5.desc': 'A digital twin of the campus, structured around the UN Sustainable Development Goals — turning daily operations into measurable progress.',
+      'people.expertise.title': 'Five <em>research foci</em>, one connected practice.',
+      'people.expertise.more': 'Explore →',
+      // Education
+      'people.edu.number': '02 / Education',
+      'people.edu.title': 'Four degrees, three <em>disciplines</em>, two countries.',
+      'people.edu.phd.degree': '<em>Ph.D.</em> in Civil Engineering',
+      'people.edu.phd.org': 'Department of Civil Engineering, National Taiwan University',
+      'people.edu.phd.detail': 'Taipei, Taiwan',
+      'people.edu.ucl.degree': '<em>M.Sc.</em> in Urban Planning',
+      'people.edu.ucl.org': 'The Bartlett School of Planning, University College London',
+      'people.edu.ucl.detail': 'London, United Kingdom',
+      'people.edu.ms.degree': '<em>M.Arch.</em> in Architecture',
+      'people.edu.ms.org': 'Department of Architecture, National Cheng Kung University',
+      'people.edu.ms.detail': 'Tainan, Taiwan',
+      'people.edu.ba.degree': '<em>B.Arch.</em> in Architecture',
+      'people.edu.ba.org': 'Department of Architecture, National Cheng Kung University',
+      'people.edu.ba.detail': 'Tainan, Taiwan',
+
+      // Experience
+      'people.exp.number': '03 / Experience',
+      'people.exp.title': 'From <em>practice</em> to <em>research</em>.',
+      'people.exp.current.period': '2026 — Present',
+      'people.exp.current.role': 'Assistant Professor',
+      'people.exp.current.tag': 'Current',
+      'people.exp.current.org': 'College of Architecture, Feng Chia University',
+      'people.exp.current.detail': 'Taichung, Taiwan',
+      'people.exp.zhi.role': 'Project Associate Manager (Green Building Certification)',
+      'people.exp.zhi.org': 'RCI Engineering',
+      'people.exp.ncku.role': 'Researcher',
+      'people.exp.ncku.org': 'Department of Architecture, National Cheng Kung University',
+
+      'people.service.number': '04 / Professional Service',
+      'people.service.title': 'Serving the <em>community</em>.',
+      'people.service.hyd.title': 'Organizer, #HackYourDistrict 2026',
+      'people.service.hyd.org': 'In partnership with TU Berlin and National Taiwan University · Feng Chia University, Oct 12–16, 2026',
+      'people.service.ait.title': 'Member, Low-Carbon Building Promotion Group (23rd term)',
+      'people.service.ait.org': 'Architectural Institute of Taiwan',
+      'people.service.blm.title': 'Executive Secretary, Academic Research Committee (3rd term)',
+      'people.service.blm.org': 'Taiwan Association of Building Lifecycle Management (BLM)',
+      'people.service.fe.period': '2024 — Present',
+      'people.service.fe.title': 'Member, Early-Career Researchers (ECR) Working Group',
+      'people.service.fe.org': 'Future Earth Taipei',
+      'people.service.tsea.title': 'Secretary General',
+      'people.service.tsea.org': 'Taiwan Sustainable Energy & Environment Professional Association (TSEA)',
+      'people.cert.number': '05 / Certifications',
+      'people.cert.title': 'Professional <em>credentials</em>.',
+      'people.cert.iso14067.title': 'Greenhouse Gases – Carbon Footprint of Products Implementation Course (ISO 14067:2018)',
+      'people.cert.iso14067.org': 'BSI Training Academy',
+      'people.cert.iso14064.title': 'Greenhouse Gas Emissions and Removals Implementation Course (ISO 14064-1:2018)',
+      'people.cert.iso14064.org': 'BSI Training Academy',
+      'people.cert.iso19650.title': 'BIM ISO 19650-1 & -2 Auditing Training Course',
+      'people.cert.iso19650.org': 'BSI Training Academy',
+      'people.cert.nzeb.title': 'Nearly Zero-Energy Building Designer',
+      'people.cert.nzeb.org': 'Industrial Technology Research Institute (ITRI)',
+      'people.cert.leed.title': 'LEED Green Associate',
+      'people.cert.leed.org': 'U.S. Green Building Council',
+      'people.cert.breeam.title': 'BREEAM AP',
+      'people.cert.breeam.org': 'BRE',
+      'people.back': '← All members',
+      // Highlights
+      'people.highlights.number': '06 / Selected Highlights',
+      'people.highlights.title': 'Recent <em>recognition</em>.',
+      'people.highlights.bdtsc.title': 'First-author paper accepted at BDTSC 2026 (Cambridge)',
+      'people.highlights.bdtsc.org': '"Ontology- and Knowledge Graph–Enabled BIM for Building Energy Digital Twins: A Review" — 2nd Building Digital Twin Scientific Conference',
+      'people.highlights.bdtsc.detail': 'Conference Paper · Corresponding Author',
+      'people.highlights.caadria.title': 'First-author paper accepted at CAADRIA 2026 (Taiwan)',
+      'people.highlights.caadria.org': '"Semantic Approaches to Circular Building Practices: A Review of Knowledge Graphs and Ontologies"',
+      'people.highlights.caadria.detail': 'Conference Paper · Corresponding Author',
+      'people.highlights.jcp.title': 'First-author paper in Journal of Cleaner Production',
+      'people.highlights.jcp.org': '"Development and Application of an Enhanced Building Circularity Indicator: A Pilot Study in Taiwan"',
+      'people.highlights.jcp.detail': 'Q1 Journal · Corresponding Author',
+
+      // Contact
+      'people.contact.number': '07 / Get in Touch',
+      'people.contact.title': 'Open to <em>conversations</em>.',
+      'people.contact.email': 'Email',
+      'people.contact.office': 'Office',
+      'people.contact.office.addr': 'College of Architecture<br>Feng Chia University<br>Taichung, Taiwan',
+      'people.contact.collab': 'Collaborations',
+      'people.contact.collab.desc': 'Open to research collaborations, industry partnerships, and graduate students working at the intersection of AI, construction, and sustainability.',
+
+      // Footer
+      'footer.tagline': "Let's build what's <em>next</em>.",
+      'footer.tagline.desc': 'Open to research collaborations, industry partnerships, and students curious about the intersection of AI, construction, and sustainability.',
+      'footer.news': 'News',
+      'footer.lab': 'Lab',
+      'footer.research': 'Research',
+      'footer.teaching': 'Teaching',
+      'footer.connect': 'Connect',
+      'footer.copyright': '© 2026 BEiLM Research Lab',
+      'footer.tagline.short': 'Built Environment · Intelligence · Lifecycle',
+      'footer.location': 'Taiwan',
+    },
+
+    'zh-Hant': {
+      'people.title': '張芸翠 — BEiLM 研究室',
+
+      // Nav
+      'nav.news': '新訊 <span class="caret">▾</span>',
+      'nav.lab': '研究室 <span class="caret">▾</span>',
+      'nav.lab.overview': '研究室概述',
+      'nav.lab.people': '研究團隊',
+      'nav.lab.publications': '學術發表',
+      'nav.lab.projects': '研究計畫',
+      'nav.research': '研究主題 <span class="caret">▾</span>',
+      'nav.research.hpb': 'HPB 設計工具',
+      'nav.research.nzr': 'NZR 城市平台',
+      'nav.research.bimai': 'BIM-AI 專案助理',
+      'nav.research.csh': 'CSH 知識庫',
+      'nav.research.sdgs': 'SDGs 校園孿生',
+      'nav.teaching': '教學 <span class="caret">▾</span>',
+      'nav.news.events': '活動',
+      'nav.news.talks': '演講',
+      'nav.teaching.bim': 'BIM 基礎與實務應用',
+      'nav.teaching.aibim': 'BIM-AI 建築與室內設計',
+      'nav.teaching.standards': '綠建築、循環與健康建築標準',
+      'nav.teaching.gbim': '綠建築資訊管理',
+      'nav.teaching.dt': '建成環境數位孿生',
+      'nav.contact': '聯絡我們',
+
+      // Profile hero
+      'people.photo.tag': '主持人',
+      'people.meta': '研究室主持人 · 計畫主持人',
+      'people.name': 'Yun-Tsui Chang',
+      'people.name.cn': '張芸翠',
+      'people.title.line': '助理教授,<em>逢甲大學建築專業學院</em><br>創辦人暨主持人,<em>BEiLM 研究室</em>',
+      'people.bio': '建築師、都市規劃師、計算設計研究者,工作橫跨建築資訊、永續性與生命週期思維三個領域。學術歷程涵蓋建築學(成功大學)、都市規劃(倫敦大學學院巴特雷學院)與土木工程(臺灣大學),並有十年綠建築認證與永續設計實務經驗。她創辦的 BEiLM 研究室,探討資訊化、智能化、工業化與整合化如何改變我們設計、營運與再生建築環境的方式。',
+      'people.link.pubs': '學術發表',
+
+      // Expertise
+      'people.expertise.number': '01 / 研究專長',
+
+      'people.expertise.1.name': 'BIM-AI 專案助理',
+      'people.expertise.1.desc': '一個以 BIM 為基礎的 AI 專案助理 — 在專案生命週期中支援設計檢核、生成式設計、成本估算、工地巡檢與風險分析。',
+      'people.expertise.2.name': 'CSH 知識庫',
+      'people.expertise.2.desc': '一個為循環社會住宅打造的知識庫 — 將建築循環度、蘊含碳與維護紀錄,連結回設計階段的決策。',
+      'people.expertise.3.name': 'HPB 設計工具',
+      'people.expertise.3.desc': '一個專為建築師與工程師打造的計算設計工具 — 將性能導向的決策思維帶入設計初期階段。',
+      'people.expertise.4.name': 'NZR 城市平台',
+      'people.expertise.4.desc': '一個城市尺度的平台 — 追蹤、模擬,並加速建築環境邁向淨零與韌性的進程。',
+      'people.expertise.5.name': 'SDGs 校園孿生',
+      'people.expertise.5.desc': '以聯合國永續發展目標為結構的校園數位孿生 — 將日常營運轉化為可量化的進展。',
+      'people.expertise.title': '五個<em>研究主題</em>，一致的實踐路徑。',
+      'people.expertise.more': '了解更多 →',
+      // Education
+      'people.edu.number': '02 / 學歷',
+      'people.edu.title': '四個學位,三個<em>學科</em>,兩個國家。',
+      'people.edu.phd.degree': '土木工程 <em>博士</em>',
+      'people.edu.phd.org': '國立臺灣大學 土木工程學系',
+      'people.edu.phd.detail': '臺灣 臺北',
+      'people.edu.ucl.degree': '都市規劃 <em>碩士</em>',
+      'people.edu.ucl.org': '倫敦大學學院 巴特雷規劃學院',
+      'people.edu.ucl.detail': '英國 倫敦',
+      'people.edu.ms.degree': '建築學 <em>碩士</em>',
+      'people.edu.ms.org': '國立成功大學 建築學系',
+      'people.edu.ms.detail': '臺灣 臺南',
+      'people.edu.ba.degree': '建築學 <em>學士</em>',
+      'people.edu.ba.org': '國立成功大學 建築學系',
+      'people.edu.ba.detail': '臺灣 臺南',
+
+      // Experience
+      'people.exp.number': '03 / 經歷',
+      'people.exp.title': '從<em>實務</em>走向<em>研究</em>。',
+      'people.exp.current.period': '2026 — 至今',
+      'people.exp.current.role': '助理教授',
+      'people.exp.current.tag': '現職',
+      'people.exp.current.org': '逢甲大學 建築專業學院',
+      'people.exp.current.detail': '臺灣 臺中',
+      'people.exp.zhi.role': '專案副理(綠建築認證)',
+      'people.exp.zhi.org': '智森永續設計顧問有限公司 (RCI Engineering)',
+      'people.exp.ncku.role': '研究員',
+      'people.exp.ncku.org': '國立成功大學 建築學系',
+
+      'people.service.number': '04 / 學術服務',
+      'people.service.title': '投入<em>學術與專業社群</em>。',
+      'people.service.hyd.title': '主辦 #HackYourDistrict 2026',
+      'people.service.hyd.org': '與 TU Berlin、國立臺灣大學合作 · 逢甲大學，2026.10.12–16',
+      'people.service.ait.title': '第 23 屆低碳建築推動小組組員',
+      'people.service.ait.org': '臺灣建築學會',
+      'people.service.blm.title': '第三屆學術研究委員會執行秘書',
+      'people.service.blm.org': '台灣人居環境全生命週期管理學會（BLM）',
+      'people.service.fe.period': '2024 — 至今',
+      'people.service.fe.title': '早期職涯研究者（ECR）工作小組成員',
+      'people.service.fe.org': 'Future Earth Taipei',
+      'people.service.tsea.title': '秘書長',
+      'people.service.tsea.org': '台灣永續能源與環境專業協會（TSEA）',
+      'people.cert.number': '05 / 專業認證',
+      'people.cert.title': '專業<em>認證</em>。',
+      'people.cert.iso14067.title': 'Greenhouse Gases – Carbon Footprint of Products Implementation Course (ISO 14067:2018)',
+      'people.cert.iso14067.org': 'BSI Training Academy',
+      'people.cert.iso14064.title': 'Greenhouse Gas Emissions and Removals Implementation Course (ISO 14064-1:2018)',
+      'people.cert.iso14064.org': 'BSI Training Academy',
+      'people.cert.iso19650.title': 'BIM ISO 19650-1 & -2 Auditing Training Course',
+      'people.cert.iso19650.org': 'BSI Training Academy',
+      'people.cert.nzeb.title': '近零能耗建築設計師',
+      'people.cert.nzeb.org': '工業技術研究院（ITRI）',
+      'people.cert.leed.title': 'LEED Green Associate',
+      'people.cert.leed.org': '美國綠建築協會（USGBC）',
+      'people.cert.breeam.title': 'BREEAM AP',
+      'people.cert.breeam.org': 'BRE',
+      'people.back': '← 所有成員',
+      // Highlights
+      'people.highlights.number': '06 / 近期亮點',
+      'people.highlights.title': '近期<em>學術成就</em>。',
+      'people.highlights.bdtsc.title': '第一作者論文獲 BDTSC 2026 (劍橋大學) 接受發表',
+      'people.highlights.bdtsc.org': '〈Ontology- and Knowledge Graph–Enabled BIM for Building Energy Digital Twins: A Review〉— 第二屆建築數位孿生科學研討會',
+      'people.highlights.bdtsc.detail': '研討會論文 · 通訊作者',
+      'people.highlights.caadria.title': '第一作者論文獲 CAADRIA 2026 (臺灣) 接受發表',
+      'people.highlights.caadria.org': '〈Semantic Approaches to Circular Building Practices: A Review of Knowledge Graphs and Ontologies〉',
+      'people.highlights.caadria.detail': '研討會論文 · 通訊作者',
+      'people.highlights.jcp.title': 'Journal of Cleaner Production 第一作者期刊論文',
+      'people.highlights.jcp.org': '〈Development and Application of an Enhanced Building Circularity Indicator: A Pilot Study in Taiwan〉',
+      'people.highlights.jcp.detail': 'Q1 期刊 · 通訊作者',
+
+      // Contact
+      'people.contact.number': '07 / 聯絡方式',
+      'people.contact.title': '歡迎<em>對話交流</em>。',
+      'people.contact.email': '電子郵件',
+      'people.contact.office': '辦公室',
+      'people.contact.office.addr': '逢甲大學<br>建築專業學院<br>臺灣 臺中',
+      'people.contact.collab': '研究合作',
+      'people.contact.collab.desc': '歡迎研究合作、產業夥伴關係,以及對 AI、營造與永續交集感到好奇的研究生。',
+
+      // Footer
+      'footer.tagline': '讓我們一起打造<em>未來</em>。',
+      'footer.tagline.desc': '歡迎研究合作、產業夥伴關係,以及對 AI、營造與永續交集感到好奇的學生。',
+      'footer.news': '新訊',
+      'footer.lab': '研究室',
+      'footer.research': '研究主題',
+      'footer.teaching': '教學',
+      'footer.connect': '聯絡',
+      'footer.copyright': '© 2026 BEiLM 研究室',
+      'footer.tagline.short': '建築環境 · 智慧科技 · 生命週期',
+      'footer.location': '臺灣',
+    },
+  };
+
+  function applyLang(lang) {
+    if (!dict[lang]) lang = DEFAULT_LANG;
+    const strings = dict[lang];
+    document.documentElement.setAttribute('lang', lang);
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      const value = strings[key];
+      if (value == null) return;
+      if (el.hasAttribute('data-i18n-html') || /<[a-z]/.test(value)) {
+        el.innerHTML = value;
+      } else {
+        el.textContent = value;
+      }
+    });
+    if (strings['people.title']) document.title = strings['people.title'];
+    try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
+  }
+
+  function getInitialLang() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved && dict[saved]) return saved;
+    } catch (e) {}
+    return DEFAULT_LANG;
+  }
+
+  applyLang(getInitialLang());
+
+  const btn = document.getElementById('lang-toggle');
+  if (btn) {
+    btn.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('lang');
+      applyLang(current === 'en' ? 'zh-Hant' : 'en');
+    });
+  }
+})();
+</script>
+
+<script>
+/* Mobile nav: hamburger toggles the menu panel. */
+(function () {
+  const nav = document.querySelector('nav');
+  const burger = nav && nav.querySelector('.nav-burger');
+  if (!burger) return;
+  const setOpen = (open) => {
+    nav.classList.toggle('nav-open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  };
+  burger.addEventListener('click', () => setOpen(!nav.classList.contains('nav-open')));
+  nav.querySelectorAll('ul.nav-main a:not(.nav-trigger)').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+  document.addEventListener('click', (e) => { if (!nav.contains(e.target)) setOpen(false); });
+})();
+</script>
+
+</body>
+</html>

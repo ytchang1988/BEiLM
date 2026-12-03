@@ -651,6 +651,51 @@
     .footer-brand > :nth-child(2) { margin: 14px 0 8px; }
     .footer-brand h3 { margin-bottom: 12px; }
   }
+  /* ============ MOBILE NAV (shared) ============ */
+  nav ul.nav-main { margin-left: auto; }
+  .nav-actions { display: flex; align-items: center; gap: 12px; margin-left: 32px; }
+  .nav-burger { display: none; }
+  @media (max-width: 920px) {
+    nav { padding: 12px 20px; flex-wrap: nowrap; }
+    .nav-actions { margin-left: auto; gap: 10px; }
+    .lang-toggle { padding: 8px 12px; font-size: 12px; }
+    .nav-burger {
+      display: inline-flex; flex-direction: column; justify-content: center; gap: 5px;
+      width: 40px; height: 36px; padding: 0 9px;
+      background: transparent; border: 1px solid var(--rule); cursor: pointer;
+    }
+    .nav-burger span { display: block; height: 1.5px; background: var(--forest); transition: transform 0.2s, opacity 0.2s; }
+    nav.nav-open .nav-burger span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    nav.nav-open .nav-burger span:nth-child(2) { opacity: 0; }
+    nav.nav-open .nav-burger span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+    nav ul.nav-main { display: none !important; }
+    nav.nav-open ul.nav-main {
+      display: block !important;
+      position: absolute; top: 100%; left: 0; right: 0;
+      margin: 0; padding: 8px 20px 20px;
+      background: var(--paper, #F4F7F2);
+      border-bottom: 1px solid var(--rule);
+      box-shadow: 0 12px 24px -12px rgba(31, 77, 58, 0.25);
+      max-height: calc(100vh - 60px); overflow-y: auto;
+    }
+    nav.nav-open ul.nav-main > li { display: block; padding: 12px 0; border-bottom: 0.5px solid var(--rule); }
+    nav.nav-open ul.nav-main > li:last-child { border-bottom: 0; }
+    nav.nav-open .nav-trigger { font-size: 10px; color: var(--ocean); }
+    nav.nav-open .nav-trigger[href="#"] { pointer-events: none; }
+    nav.nav-open .nav-trigger .caret { display: none; }
+    nav.nav-open ul.nav-main > li > a:not(.nav-trigger) { display: block; font-size: 13px; padding: 4px 0; }
+    nav.nav-open .has-dropdown .dropdown,
+    nav.nav-open .has-dropdown:hover .dropdown {
+      display: block !important; position: static !important; transform: none !important;
+      opacity: 1 !important; visibility: visible !important; pointer-events: auto !important;
+      min-width: 0; background: transparent; border: 0; box-shadow: none; padding: 4px 0 0;
+    }
+    nav.nav-open .dropdown a {
+      padding: 9px 0; font-size: 13px; letter-spacing: 0.06em; text-transform: none;
+      white-space: normal; background: transparent;
+    }
+    nav.nav-open .has-dropdown::after { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -724,14 +769,15 @@
       </div>
     </li>
     <li><a href="index.html#contact" data-i18n="nav.contact">Contact</a></li>
-    <li>
-      <button class="lang-toggle" id="lang-toggle" aria-label="Switch language" type="button">
-        <span class="lang-en">EN</span>
-        <span class="lang-sep">/</span>
-        <span class="lang-zh">中</span>
-      </button>
-    </li>
   </ul>
+  <div class="nav-actions">
+    <button class="lang-toggle" id="lang-toggle" aria-label="Switch language" type="button">
+      <span class="lang-en">EN</span>
+      <span class="lang-sep">/</span>
+      <span class="lang-zh">中</span>
+    </button>
+    <button class="nav-burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
 </nav>
 
 <!-- ============ PROJECT HERO ============ -->
@@ -1350,6 +1396,23 @@
 (function() {
   const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Taipei' });
   document.querySelectorAll('[data-until]').forEach(el => { if (today > el.dataset.until) el.remove(); });
+})();
+</script>
+
+<script>
+/* Mobile nav: hamburger toggles the menu panel. */
+(function () {
+  const nav = document.querySelector('nav');
+  const burger = nav && nav.querySelector('.nav-burger');
+  if (!burger) return;
+  const setOpen = (open) => {
+    nav.classList.toggle('nav-open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  };
+  burger.addEventListener('click', () => setOpen(!nav.classList.contains('nav-open')));
+  nav.querySelectorAll('ul.nav-main a:not(.nav-trigger)').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+  document.addEventListener('click', (e) => { if (!nav.contains(e.target)) setOpen(false); });
 })();
 </script>
 
