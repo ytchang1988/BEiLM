@@ -122,8 +122,10 @@
   .profile-photo-wrap { position: relative; }
   .profile-photo {
     width: 100%;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
+    aspect-ratio: auto;
+    height: auto;
+    display: block;
+    object-fit: contain;
     border: 1px solid var(--rule);
     background: var(--mint);
     filter: saturate(0.95);
@@ -466,7 +468,7 @@
   section { padding: 56px 0; }
   .section-header { margin-bottom: 32px; }
   .profile-hero { padding-top: 120px; }
-  .profile-grid { grid-template-columns: 240px 1fr; gap: 48px; }
+  .profile-grid { grid-template-columns: 220px 1fr; gap: 48px; align-items: start; }
   .profile-meta { margin-bottom: 20px; }
   .profile-name { font-size: 52px; }
   .profile-name-cn { margin-bottom: 18px; }
