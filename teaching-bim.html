@@ -412,6 +412,59 @@
     .placeholder-title { font-size: 28px; }
   }
 
+  /* ============ TOOL CARDS (shared) ============ */
+  .tool-list { display: grid; gap: 40px; }
+  .tool-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+    padding: 32px;
+    background: white;
+    border: 1px solid var(--rule);
+    scroll-margin-top: 90px;
+  }
+  .tool-shot { display: block; border: 1px solid var(--rule); background: var(--paper); overflow: hidden; }
+  .tool-shot img { display: block; width: 100%; height: auto; transition: transform 0.3s; }
+  .tool-shot:hover img { transform: scale(1.015); }
+  .tool-caption { margin-top: 10px; font-size: 13px; color: var(--ocean); }
+  .tool-type {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--jade);
+    margin-bottom: 10px;
+  }
+  .tool-name { font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 24px; line-height: 1.25; color: var(--forest); margin-bottom: 14px; }
+  .tool-desc { font-size: 15px; line-height: 1.7; color: var(--forest-2); margin-bottom: 16px; }
+  .tool-points { list-style: none; margin: 0 0 16px; padding: 0; }
+  .tool-points li { position: relative; padding: 7px 0 7px 18px; border-top: 1px solid var(--rule); font-size: 14px; line-height: 1.55; color: var(--forest); }
+  .tool-points li::before { content: ''; position: absolute; left: 0; top: 1.05em; width: 6px; height: 6px; background: var(--jade); }
+  .tool-tip, .tool-context { font-size: 14px; line-height: 1.6; color: var(--forest-2); margin-bottom: 14px; }
+  .tool-context a { color: var(--forest); border-bottom: 1px solid var(--rule); }
+  .tool-context a:hover { color: var(--jade); border-color: var(--jade); }
+  .tool-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .tool-btn {
+    display: inline-block;
+    padding: 10px 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--forest);
+    border: 1px solid var(--rule);
+    transition: border-color 0.18s, color 0.18s, background 0.18s;
+  }
+  .tool-btn:hover { border-color: var(--jade); color: var(--jade); }
+  .tool-btn.primary { background: var(--forest); border-color: var(--forest); color: white; }
+  .tool-btn.primary:hover { background: var(--jade); border-color: var(--jade); color: white; }
+  .tool-more { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 28px; }
+  @media (max-width: 920px) {
+    .tool-card { grid-template-columns: 1fr; gap: 24px; padding: 20px; }
+    .tool-name { font-size: 20px; }
+  }
+
   /* ============ FOOTER ============ */
   footer {
     background: var(--dark);
@@ -559,6 +612,10 @@
     }
     nav.nav-open .has-dropdown::after { display: none; }
   }
+  /* ============ FOOTER: TOOLS COLUMN ============ */
+  @media (min-width: 901px) {
+    .footer-grid { grid-template-columns: 1fr 1fr 1fr 1.7fr 1.2fr 1fr; gap: 40px; }
+  }
 </style>
 </head>
 <body>
@@ -631,6 +688,13 @@
         <a href="teaching-digital-twin.html" data-i18n="nav.teaching.dt">Digital Twin for the Built Environment</a>
       </div>
     </li>
+    <li class="has-dropdown">
+      <a href="tools.html" class="nav-trigger" data-i18n="nav.tools" data-i18n-html>Tools <span class="caret">▾</span></a>
+      <div class="dropdown">
+        <a href="tools.html#to-bim" data-i18n="nav.tools.to-bim">To BIM or Not To BIM</a>
+        <a href="tools.html#circular-assessment" data-i18n="nav.tools.circular-assessment">Circular Building Assessment</a>
+      </div>
+    </li>
     <li><a href="index.html#contact" data-i18n="nav.contact">Contact</a></li>
   </ul>
   <div class="nav-actions">
@@ -654,35 +718,36 @@
   </div>
 </section>
 
-<!-- ============ COMING SOON PLACEHOLDER ============ -->
+<!-- ============ COURSE TOOL ============ -->
 <section style="padding-top: 0;">
   <div class="container">
-    <div class="research-placeholder">
-      <div class="placeholder-mark">
-        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" width="100" height="100">
-          <ellipse cx="100" cy="115" rx="82" ry="22" fill="none" stroke="#1F4D3A" stroke-width="2.8"/>
-          <ellipse cx="100" cy="115" rx="58" ry="16" fill="none" stroke="#1F4D3A" stroke-width="2.8"/>
-          <ellipse cx="100" cy="115" rx="34" ry="10" fill="none" stroke="#1F4D3A" stroke-width="2.8"/>
-          <g transform="translate(62, 51)">
-            <rect fill="#1F4D3A" x="0" y="0" width="10" height="10"/>
-            <rect fill="#1F4D3A" x="22" y="0" width="10" height="10"/>
-            <rect fill="#1F4D3A" x="44" y="0" width="10" height="10"/>
-            <rect fill="#2A9D8F" x="66" y="0" width="10" height="10"/>
-            <rect fill="#1F4D3A" x="0" y="16" width="10" height="48"/>
-            <rect fill="#1F4D3A" x="22" y="16" width="10" height="48"/>
-            <rect fill="#1F4D3A" x="44" y="16" width="10" height="48"/>
-            <rect fill="#1F4D3A" x="66" y="16" width="10" height="48"/>
-            <rect fill="#0F6E7C" x="0" y="24" width="76" height="4"/>
-          </g>
-        </svg>
+    <div class="section-header">
+      <div class="section-number" data-i18n="teaching.tool.number">Classroom game</div>
+      <h2 class="section-title" data-i18n="teaching.tool.title" data-i18n-html>Learn project delivery by <em>playing</em> it.</h2>
+    </div>
+    <article class="tool-card" id="to-bim">
+      <div>
+        <a class="tool-shot" href="https://ytchang1988.github.io/-To-BIM-or-Not-To-BIM/index.html" target="_blank" rel="noopener"><img src="figures/tool-to-bim.webp" width="1600" height="875" alt="Landing page of the To BIM or Not To BIM classroom game" data-i18n-alt="tool.to-bim.alt" loading="lazy"></a>
       </div>
-      <div class="placeholder-tag" data-i18n="teaching.tag">In Development</div>
-      <h2 class="placeholder-title" data-i18n="teaching.placeholder.title" data-i18n-html>This page is being <em>built</em>.</h2>
-      <p class="placeholder-body" data-i18n="teaching.placeholder.body">Course details — syllabus, materials, and student projects — are on their way. In the meantime, feel free to get in touch about teaching collaborations or guest lectures.</p>
-      <div class="placeholder-cta">
-        <a href="teaching.html" class="cta-link" data-i18n="teaching.cta.overview">← All Courses</a>
-        <a href="publications.html" class="cta-link" data-i18n="teaching.cta.pubs">Publications →</a>
+      <div>
+        <div class="tool-type" data-i18n="tool.to-bim.type">Teaching game</div>
+        <h3 class="tool-name" data-i18n="tool.to-bim.name">To BIM or Not To BIM</h3>
+        <p class="tool-desc" data-i18n="tool.to-bim.desc">A live, multiplayer classroom game for AEC students. Groups play the client, design team and contractor of one building project, choose workforce tiers and BIM or CAD, then roll for quality, time and profit — making the trade-offs of project delivery tangible.</p>
+        <ul class="tool-points">
+          <li data-i18n="tool.to-bim.p1">Three roles — client, design team, contractor — each on their own phone; no install needed</li>
+          <li data-i18n="tool.to-bim.p2">Up to 20 groups at once, with a live results dashboard for the projector and Excel export</li>
+          <li data-i18n="tool.to-bim.p3">Teaching video, slides and full rules included; free for other teachers to self-host</li>
+        </ul>
+        <div class="tool-actions">
+          <a class="tool-btn primary" href="https://ytchang1988.github.io/-To-BIM-or-Not-To-BIM/index.html" target="_blank" rel="noopener" data-i18n="tool.to-bim.a1">Play / host a session ↗</a>
+          <a class="tool-btn" href="https://ytchang1988.github.io/-To-BIM-or-Not-To-BIM/about.html#how" target="_blank" rel="noopener" data-i18n="tool.to-bim.a2">How to play ↗</a>
+          <a class="tool-btn" href="https://www.researchgate.net/publication/372456198_To_BIM_or_Not_to_BIM_A_Simulation_Game_for_Teaching_AEC_Students_the_Key_Mechanisms_in_Project_Delivery" target="_blank" rel="noopener" data-i18n="tool.to-bim.a3">Paper ↗</a>
+        </div>
       </div>
+    </article>
+    <div class="tool-more">
+      <a href="teaching.html" class="cta-link" data-i18n="teaching.cta.overview">← All Courses</a>
+      <a href="tools.html" class="cta-link" data-i18n="teaching.cta.tools">All tools →</a>
     </div>
   </div>
 </section>
@@ -756,6 +821,13 @@
       </ul>
     </div>
     <div class="footer-col">
+      <h4 data-i18n="footer.tools">Tools</h4>
+      <ul>
+        <li><a href="tools.html#to-bim" data-i18n="nav.tools.to-bim">To BIM or Not To BIM</a></li>
+        <li><a href="tools.html#circular-assessment" data-i18n="nav.tools.circular-assessment">Circular Building Assessment</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
       <h4 data-i18n="footer.connect">Connect</h4>
       <ul>
         <li><a href="mailto:yuntchang@fcu.edu.tw">Email</a></li>
@@ -807,6 +879,10 @@
       'nav.teaching.standards': 'Green, Circular and WELL Building Standard',
       'nav.teaching.gbim': 'Green Building Information Management',
       'nav.teaching.dt': 'Digital Twin for the Built Environment',
+      'nav.tools': 'Tools <span class="caret">▾</span>',
+      'footer.tools': 'Tools',
+      'nav.tools.to-bim': 'To BIM or Not To BIM',
+      'nav.tools.circular-assessment': 'Circular Building Assessment',
       'nav.contact': 'Contact',
 
 
@@ -820,6 +896,20 @@
       'teaching.cta.overview': '← All Courses',
       'teaching.cta.pubs': 'Publications →',
 
+      'teaching.tool.number': 'Classroom game',
+      'teaching.tool.title': 'Learn project delivery by <em>playing</em> it.',
+      'teaching.cta.tools': 'All tools →',
+      'tool.to-bim.type': 'Teaching game',
+      'tool.to-bim.name': 'To BIM or Not To BIM',
+      'tool.to-bim.desc': 'A live, multiplayer classroom game for AEC students. Groups play the client, design team and contractor of one building project, choose workforce tiers and BIM or CAD, then roll for quality, time and profit — making the trade-offs of project delivery tangible.',
+      'tool.to-bim.alt': 'Landing page of the To BIM or Not To BIM classroom game',
+      'tool.to-bim.context': 'Developed for the course <a href="teaching-bim.html">BIM Fundamental / Implementation Practice</a>; accompanies a peer-reviewed paper.',
+      'tool.to-bim.p1': 'Three roles — client, design team, contractor — each on their own phone; no install needed',
+      'tool.to-bim.p2': 'Up to 20 groups at once, with a live results dashboard for the projector and Excel export',
+      'tool.to-bim.p3': 'Teaching video, slides and full rules included; free for other teachers to self-host',
+      'tool.to-bim.a1': 'Play / host a session ↗',
+      'tool.to-bim.a2': 'How to play ↗',
+      'tool.to-bim.a3': 'Paper ↗',
       // Profile hero
       'people.photo.tag': 'Director',
       'people.meta': 'Lab Director · Principal Investigator',
@@ -949,6 +1039,10 @@
       'nav.teaching.standards': '綠建築、循環與健康建築標準',
       'nav.teaching.gbim': '綠建築資訊管理',
       'nav.teaching.dt': '建成環境數位孿生',
+      'nav.tools': '工具 <span class="caret">▾</span>',
+      'footer.tools': '工具',
+      'nav.tools.to-bim': 'To BIM or Not To BIM',
+      'nav.tools.circular-assessment': '循環建築評估平台',
       'nav.contact': '聯絡我們',
 
 
@@ -962,6 +1056,20 @@
       'teaching.cta.overview': '← 所有課程',
       'teaching.cta.pubs': '學術發表 →',
 
+      'teaching.tool.number': '課堂遊戲',
+      'teaching.tool.title': '用<em>遊戲</em>學專案交付。',
+      'teaching.cta.tools': '所有工具 →',
+      'tool.to-bim.type': '教學遊戲',
+      'tool.to-bim.name': 'To BIM or Not To BIM',
+      'tool.to-bim.desc': '給建築與營建科系學生的即時多人課堂遊戲。各組分別扮演同一個建案的業主、設計團隊與營造廠，選擇人力層級與 BIM 或 CAD 工具，再擲骰決定品質、工期與利潤，親身體會專案交付中的取捨。',
+      'tool.to-bim.alt': 'To BIM or Not To BIM 課堂遊戲首頁',
+      'tool.to-bim.context': '為課程〈<a href="teaching-bim.html">BIM 基礎與實務應用</a>〉開發，並有同名論文發表。',
+      'tool.to-bim.p1': '三種角色：業主、設計團隊、營造廠，各自用手機操作，不需安裝',
+      'tool.to-bim.p2': '最多 20 組同時進行，結果儀表板可即時投影，並可匯出 Excel',
+      'tool.to-bim.p3': '附教學影片、投影片與完整規則，其他老師也可免費自行架設',
+      'tool.to-bim.a1': '開始遊戲 / 開設場次 ↗',
+      'tool.to-bim.a2': '玩法說明 ↗',
+      'tool.to-bim.a3': '論文 ↗',
       // Profile hero
       'people.photo.tag': '主持人',
       'people.meta': '研究室主持人 · 計畫主持人',
@@ -1081,6 +1189,10 @@
       } else {
         el.textContent = value;
       }
+    });
+    document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+      const value = strings[el.getAttribute('data-i18n-alt')];
+      if (value != null) el.setAttribute('alt', value);
     });
     if (strings['people.title']) document.title = strings['people.title'];
     try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}

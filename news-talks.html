@@ -649,6 +649,10 @@
     }
     nav.nav-open .has-dropdown::after { display: none; }
   }
+  /* ============ FOOTER: TOOLS COLUMN ============ */
+  @media (min-width: 901px) {
+    .footer-grid { grid-template-columns: 1fr 1fr 1fr 1.7fr 1.2fr 1fr; gap: 40px; }
+  }
 </style>
 </head>
 <body>
@@ -719,6 +723,13 @@
         <a href="teaching-building-standards.html" data-i18n="nav.teaching.standards">Green, Circular and WELL Building Standard</a>
         <a href="teaching-gbim.html" data-i18n="nav.teaching.gbim">Green Building Information Management</a>
         <a href="teaching-digital-twin.html" data-i18n="nav.teaching.dt">Digital Twin for the Built Environment</a>
+      </div>
+    </li>
+    <li class="has-dropdown">
+      <a href="tools.html" class="nav-trigger" data-i18n="nav.tools" data-i18n-html>Tools <span class="caret">▾</span></a>
+      <div class="dropdown">
+        <a href="tools.html#to-bim" data-i18n="nav.tools.to-bim">To BIM or Not To BIM</a>
+        <a href="tools.html#circular-assessment" data-i18n="nav.tools.circular-assessment">Circular Building Assessment</a>
       </div>
     </li>
     <li><a href="index.html#contact" data-i18n="nav.contact">Contact</a></li>
@@ -848,6 +859,13 @@
       </ul>
     </div>
     <div class="footer-col">
+      <h4 data-i18n="footer.tools">Tools</h4>
+      <ul>
+        <li><a href="tools.html#to-bim" data-i18n="nav.tools.to-bim">To BIM or Not To BIM</a></li>
+        <li><a href="tools.html#circular-assessment" data-i18n="nav.tools.circular-assessment">Circular Building Assessment</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
       <h4 data-i18n="footer.connect">Connect</h4>
       <ul>
         <li><a href="mailto:yuntchang@fcu.edu.tw">Email</a></li>
@@ -899,6 +917,10 @@
       'nav.teaching.standards': 'Green, Circular and WELL Building Standard',
       'nav.teaching.gbim': 'Green Building Information Management',
       'nav.teaching.dt': 'Digital Twin for the Built Environment',
+      'nav.tools': 'Tools <span class="caret">▾</span>',
+      'footer.tools': 'Tools',
+      'nav.tools.to-bim': 'To BIM or Not To BIM',
+      'nav.tools.circular-assessment': 'Circular Building Assessment',
       'nav.contact': 'Contact',
 
 
@@ -1053,6 +1075,10 @@
       'nav.teaching.standards': '綠建築、循環與健康建築標準',
       'nav.teaching.gbim': '綠建築資訊管理',
       'nav.teaching.dt': '建成環境數位孿生',
+      'nav.tools': '工具 <span class="caret">▾</span>',
+      'footer.tools': '工具',
+      'nav.tools.to-bim': 'To BIM or Not To BIM',
+      'nav.tools.circular-assessment': '循環建築評估平台',
       'nav.contact': '聯絡我們',
 
 

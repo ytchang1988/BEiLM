@@ -549,6 +549,59 @@
     .project-facts > div { grid-template-columns: 1fr; gap: 4px; }
   }
 
+  /* ============ TOOL CARDS (shared) ============ */
+  .tool-list { display: grid; gap: 40px; }
+  .tool-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+    padding: 32px;
+    background: white;
+    border: 1px solid var(--rule);
+    scroll-margin-top: 90px;
+  }
+  .tool-shot { display: block; border: 1px solid var(--rule); background: var(--paper); overflow: hidden; }
+  .tool-shot img { display: block; width: 100%; height: auto; transition: transform 0.3s; }
+  .tool-shot:hover img { transform: scale(1.015); }
+  .tool-caption { margin-top: 10px; font-size: 13px; color: var(--ocean); }
+  .tool-type {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--jade);
+    margin-bottom: 10px;
+  }
+  .tool-name { font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 24px; line-height: 1.25; color: var(--forest); margin-bottom: 14px; }
+  .tool-desc { font-size: 15px; line-height: 1.7; color: var(--forest-2); margin-bottom: 16px; }
+  .tool-points { list-style: none; margin: 0 0 16px; padding: 0; }
+  .tool-points li { position: relative; padding: 7px 0 7px 18px; border-top: 1px solid var(--rule); font-size: 14px; line-height: 1.55; color: var(--forest); }
+  .tool-points li::before { content: ''; position: absolute; left: 0; top: 1.05em; width: 6px; height: 6px; background: var(--jade); }
+  .tool-tip, .tool-context { font-size: 14px; line-height: 1.6; color: var(--forest-2); margin-bottom: 14px; }
+  .tool-context a { color: var(--forest); border-bottom: 1px solid var(--rule); }
+  .tool-context a:hover { color: var(--jade); border-color: var(--jade); }
+  .tool-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .tool-btn {
+    display: inline-block;
+    padding: 10px 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--forest);
+    border: 1px solid var(--rule);
+    transition: border-color 0.18s, color 0.18s, background 0.18s;
+  }
+  .tool-btn:hover { border-color: var(--jade); color: var(--jade); }
+  .tool-btn.primary { background: var(--forest); border-color: var(--forest); color: white; }
+  .tool-btn.primary:hover { background: var(--jade); border-color: var(--jade); color: white; }
+  .tool-more { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 28px; }
+  @media (max-width: 920px) {
+    .tool-card { grid-template-columns: 1fr; gap: 24px; padding: 20px; }
+    .tool-name { font-size: 20px; }
+  }
+
   /* ============ FOOTER ============ */
   footer {
     background: var(--dark);
@@ -696,6 +749,10 @@
     }
     nav.nav-open .has-dropdown::after { display: none; }
   }
+  /* ============ FOOTER: TOOLS COLUMN ============ */
+  @media (min-width: 901px) {
+    .footer-grid { grid-template-columns: 1fr 1fr 1fr 1.7fr 1.2fr 1fr; gap: 40px; }
+  }
 </style>
 </head>
 <body>
@@ -766,6 +823,13 @@
         <a href="teaching-building-standards.html" data-i18n="nav.teaching.standards">Green, Circular and WELL Building Standard</a>
         <a href="teaching-gbim.html" data-i18n="nav.teaching.gbim">Green Building Information Management</a>
         <a href="teaching-digital-twin.html" data-i18n="nav.teaching.dt">Digital Twin for the Built Environment</a>
+      </div>
+    </li>
+    <li class="has-dropdown">
+      <a href="tools.html" class="nav-trigger" data-i18n="nav.tools" data-i18n-html>Tools <span class="caret">▾</span></a>
+      <div class="dropdown">
+        <a href="tools.html#to-bim" data-i18n="nav.tools.to-bim">To BIM or Not To BIM</a>
+        <a href="tools.html#circular-assessment" data-i18n="nav.tools.circular-assessment">Circular Building Assessment</a>
       </div>
     </li>
     <li><a href="index.html#contact" data-i18n="nav.contact">Contact</a></li>
@@ -847,6 +911,37 @@
         <figcaption><span data-i18n="project.fig.3">Two digital routes for assessing building circularity and carbon reduction: upload to the web tool, or link to the calculation spreadsheet</span><span class="fig-source" data-i18n="project.fig.3.source">Source: ABRI research report, Fig. 12</span></figcaption>
       </figure>
     </div>
+  </div>
+</section>
+
+<!-- ============ TOOL ============ -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <div class="section-number" data-i18n="project.tool.number">Research tool</div>
+      <h2 class="section-title" data-i18n="project.tool.title" data-i18n-html>Use it <em>online</em>.</h2>
+    </div>
+    <article class="tool-card" id="circular-assessment">
+      <div>
+        <a class="tool-shot" href="https://ytchang1988.github.io/circular-building-assessment/" target="_blank" rel="noopener"><img src="figures/tool-circular-assessment.webp" width="1600" height="814" alt="Results dashboard of the circular building assessment platform, showing material composition and circularity indicators" data-i18n-alt="tool.circular-assessment.alt" loading="lazy"></a>
+        <p class="tool-caption" data-i18n="tool.circular-assessment.caption">Results dashboard (built-in sample project).</p>
+      </div>
+      <div>
+        <div class="tool-type" data-i18n="tool.circular-assessment.type">Assessment platform</div>
+        <h3 class="tool-name" data-i18n="tool.circular-assessment.name">BCI × EC × LCC Circular Building Assessment Platform</h3>
+        <p class="tool-desc" data-i18n="tool.circular-assessment.desc">A web platform that assesses a building’s circularity, embodied carbon and life-cycle cost in one workflow. Enter the structure, envelope and interior components; the dashboard reports the results side by side.</p>
+        <ul class="tool-points">
+          <li data-i18n="tool.circular-assessment.p1">BCI — circularity indicators by component and life-cycle stage</li>
+          <li data-i18n="tool.circular-assessment.p2">EC — embodied carbon of the design compared with a baseline</li>
+          <li data-i18n="tool.circular-assessment.p3">LCC — construction cost plus discounted end-of-life costs and recovery value</li>
+          <li data-i18n="tool.circular-assessment.p4">Material flows from components to materials to waste codes</li>
+        </ul>
+        <p class="tool-tip" data-i18n="tool.circular-assessment.tip">Tip: load the built-in sample project first to see the full workflow.</p>
+        <div class="tool-actions">
+          <a class="tool-btn primary" href="https://ytchang1988.github.io/circular-building-assessment/" target="_blank" rel="noopener" data-i18n="tool.circular-assessment.a1">Open the platform ↗</a>
+        </div>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -942,6 +1037,13 @@
       </ul>
     </div>
     <div class="footer-col">
+      <h4 data-i18n="footer.tools">Tools</h4>
+      <ul>
+        <li><a href="tools.html#to-bim" data-i18n="nav.tools.to-bim">To BIM or Not To BIM</a></li>
+        <li><a href="tools.html#circular-assessment" data-i18n="nav.tools.circular-assessment">Circular Building Assessment</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
       <h4 data-i18n="footer.connect">Connect</h4>
       <ul>
         <li><a href="mailto:yuntchang@fcu.edu.tw">Email</a></li>
@@ -993,6 +1095,10 @@
       'nav.teaching.standards': 'Green, Circular and WELL Building Standard',
       'nav.teaching.gbim': 'Green Building Information Management',
       'nav.teaching.dt': 'Digital Twin for the Built Environment',
+      'nav.tools': 'Tools <span class="caret">▾</span>',
+      'footer.tools': 'Tools',
+      'nav.tools.to-bim': 'To BIM or Not To BIM',
+      'nav.tools.circular-assessment': 'Circular Building Assessment',
       'nav.contact': 'Contact',
 
 
@@ -1015,6 +1121,8 @@
       'project.outcomes.title': 'What we <em>found</em>.',
       'project.figures.number': 'Figures',
       'project.figures.title': 'From the <em>report</em>.',
+      'project.tool.number': 'Research tool',
+      'project.tool.title': 'Use it <em>online</em>.',
       'project.pubs.number': 'Publications',
       'project.pubs.title': 'Papers from this <em>project</em>.',
       'project.pubs.journal': 'Journal Articles',
@@ -1045,6 +1153,18 @@
       'project.fig.2.source': 'Source: ABRI research report, Fig. 7',
       'project.fig.3': 'Two digital routes for assessing building circularity and carbon reduction: upload to the web tool, or link to the calculation spreadsheet',
       'project.fig.3.source': 'Source: ABRI research report, Fig. 12',
+      'tool.circular-assessment.type': 'Assessment platform',
+      'tool.circular-assessment.name': 'BCI × EC × LCC Circular Building Assessment Platform',
+      'tool.circular-assessment.desc': 'A web platform that assesses a building’s circularity, embodied carbon and life-cycle cost in one workflow. Enter the structure, envelope and interior components; the dashboard reports the results side by side.',
+      'tool.circular-assessment.alt': 'Results dashboard of the circular building assessment platform, showing material composition and circularity indicators',
+      'tool.circular-assessment.context': 'Developed in the ABRI project <a href="project-abri114.html">The Study of Integrated Standardization and Digitalization Evaluation of Circular Building Design</a> (2025).',
+      'tool.circular-assessment.tip': 'Tip: load the built-in sample project first to see the full workflow.',
+      'tool.circular-assessment.caption': 'Results dashboard (built-in sample project).',
+      'tool.circular-assessment.p1': 'BCI — circularity indicators by component and life-cycle stage',
+      'tool.circular-assessment.p2': 'EC — embodied carbon of the design compared with a baseline',
+      'tool.circular-assessment.p3': 'LCC — construction cost plus discounted end-of-life costs and recovery value',
+      'tool.circular-assessment.p4': 'Material flows from components to materials to waste codes',
+      'tool.circular-assessment.a1': 'Open the platform ↗',
 
       // Profile hero
       'people.photo.tag': 'Director',
@@ -1175,6 +1295,10 @@
       'nav.teaching.standards': '綠建築、循環與健康建築標準',
       'nav.teaching.gbim': '綠建築資訊管理',
       'nav.teaching.dt': '建成環境數位孿生',
+      'nav.tools': '工具 <span class="caret">▾</span>',
+      'footer.tools': '工具',
+      'nav.tools.to-bim': 'To BIM or Not To BIM',
+      'nav.tools.circular-assessment': '循環建築評估平台',
       'nav.contact': '聯絡我們',
 
 
@@ -1197,6 +1321,8 @@
       'project.outcomes.title': '研究<em>發現</em>。',
       'project.figures.number': '圖說',
       'project.figures.title': '報告<em>圖說</em>。',
+      'project.tool.number': '研究工具',
+      'project.tool.title': '線上<em>試用</em>。',
       'project.pubs.number': '研究產出',
       'project.pubs.title': '本計畫<em>論文</em>。',
       'project.pubs.journal': '期刊論文',
@@ -1227,6 +1353,18 @@
       'project.fig.2.source': '圖片來源：內政部建築研究所研究報告，圖 7',
       'project.fig.3': '兩種循環建築暨減碳效益數位評估路徑：上傳至計算網站，或連動至計算表格',
       'project.fig.3.source': '圖片來源：內政部建築研究所研究報告，圖 12',
+      'tool.circular-assessment.type': '評估平台',
+      'tool.circular-assessment.name': 'BCI × EC × LCC 循環建築評估平台',
+      'tool.circular-assessment.desc': '在同一個流程中評估建築循環度、蘊含碳排與生命週期成本的網頁平台。依結構、外覆、內裝輸入構件資料後，儀表板會並列呈現各項結果。',
+      'tool.circular-assessment.alt': '循環建築評估平台的結果儀表板，顯示材料組成與循環度指標',
+      'tool.circular-assessment.context': '源自內政部建築研究所 114 年度計畫〈<a href="project-abri114.html">循環建築設計整合標準化及數位化評估之研究</a>〉。',
+      'tool.circular-assessment.tip': '提示：可先按「載入範例」，看完整的評估流程與結果。',
+      'tool.circular-assessment.caption': '結果儀表板（內建範例專案）。',
+      'tool.circular-assessment.p1': 'BCI：依構件與生命週期階段計算循環度指標',
+      'tool.circular-assessment.p2': 'EC：設計案與基準案的蘊含碳排比較',
+      'tool.circular-assessment.p3': 'LCC：工程造價加上折現後的拆除、處理費用與回收價值',
+      'tool.circular-assessment.p4': '物質流向：構件 → 材料 → 廢棄物代碼',
+      'tool.circular-assessment.a1': '開啟評估平台 ↗',
 
       // Profile hero
       'people.photo.tag': '主持人',
