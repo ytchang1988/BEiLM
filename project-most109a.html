@@ -601,6 +601,11 @@
     .tool-card { grid-template-columns: 1fr; gap: 24px; padding: 20px; }
     .tool-name { font-size: 20px; }
   }
+  /* ============ PAPER BRIEFS (shared) ============ */
+  html[lang="en"] .pub-zh { display: none; }
+  html[lang="zh-Hant"] .pub-en { display: none; }
+  .pub-zh-title { font-size: 15px; font-weight: 700; line-height: 1.45; color: var(--jade); margin: 4px 0 6px; }
+  .pub-summary { font-size: 14px; line-height: 1.65; color: var(--forest-2); margin-top: 8px; max-width: 72ch; }
 
   /* ============ FOOTER ============ */
   footer {
@@ -753,6 +758,11 @@
   @media (min-width: 901px) {
     .footer-grid { grid-template-columns: 1fr 1fr 1fr 1.7fr 1.2fr 1fr; gap: 40px; }
   }
+  /* ============ PAPER BRIEFS (shared) ============ */
+  html[lang="en"] .pub-zh { display: none; }
+  html[lang="zh-Hant"] .pub-en { display: none; }
+  .pub-zh-title { font-size: 15px; font-weight: 700; line-height: 1.45; color: var(--jade); margin: 4px 0 6px; }
+  .pub-summary { font-size: 14px; line-height: 1.65; color: var(--forest-2); margin-top: 8px; max-width: 72ch; }
 </style>
 </head>
 <body>
@@ -939,47 +949,74 @@
       <div class="pubs-list">
         <article class="pub-item">
           <a class="pub-title" href="https://www.researchgate.net/publication/355771382_Identifying_and_predicting_the_electricity_consumption_pattern_of_a_university_library_with_occupant_related_Wi-Fi_data" target="_blank" rel="noopener">Identifying and predicting the electricity consumption pattern of a university library with occupant related Wi-Fi data</a>
+          <div class="pub-zh-title pub-zh" lang="zh-Hant">結合使用者相關Wi-Fi資料辨識與預測大學圖書館用電模式</div>
           <div class="pub-authors">Owen, J., <strong>Chang, Y. T.</strong>, Chan, Y. C., &amp; Hsieh, S. H.</div>
           <div class="pub-meta">2021 · <em>CCACHE</em></div>
+          <p class="pub-summary pub-zh" lang="zh-Hant">以臺大總圖書館為例，用類神經網路預測每小時用電量。除天氣資料外，再加入Wi-Fi連線數作為館內人數的估計，預測誤差（RMSE）最多可改善31.76%。</p>
+          <p class="pub-summary pub-en" lang="en">Predicts hourly electricity use of NTU’s main library with a neural network; adding Wi-Fi connection counts as a proxy for occupancy improved prediction accuracy by up to 31.76% (RMSE) over a model without occupancy data.</p>
         </article>
         <article class="pub-item">
           <a class="pub-title" href="https://www.researchgate.net/publication/368245594_Improving_Usage_Capacity_of_Shared_Bikes_for_a_More_Sustainable_Campus_A_Case_Study_at_National_Taiwan_University" target="_blank" rel="noopener">Improving Usage Capacity of Shared Bikes for a More Sustainable Campus: A Case Study at National Taiwan University</a>
+          <div class="pub-zh-title pub-zh" lang="zh-Hant">提升共享單車使用量能以打造更永續的校園：以臺大為例</div>
           <div class="pub-authors">Song, J. C., Wu, T. H., <strong>Chang, Y. T.</strong>, &amp; Hsieh, S. H.</div>
           <div class="pub-meta">2022 · <em>SCEM</em></div>
+          <p class="pub-summary pub-zh" lang="zh-Hant">臺大校園YouBike站常出現無車可借或無位可還的情況。研究結合騎乘紀錄與各建物人口估算，以基因演算法規劃每日午夜一次的單車調度，明顯提升站點的服務表現。</p>
+          <p class="pub-summary pub-en" lang="en">NTU&#x27;s campus YouBike stations often run empty or full. Using trip records and estimated building occupancy, a genetic algorithm set a once-nightly bike redistribution that raised average station performance from 0.276 to 0.666 on weekdays.</p>
         </article>
         <article class="pub-item">
           <a class="pub-title" href="https://www.researchgate.net/publication/368245732_BUILDING_INFORMATION_MANAGEMENT_AND_VISUALIZATION_FOR_BUILDING_ENERGY-EFFICIENCY_RATING_SYSTEM_IN_TAIWAN-A_CASE_STUDY_AT_NATIONAL_TAIWAN_UNIVERSITY" target="_blank" rel="noopener">Building Information Management And Visualization For Building Energy-efficiency Rating System In Taiwan-a Case Study At National Taiwan University</a>
+          <div class="pub-zh-title pub-zh" lang="zh-Hant">臺灣建築能效評估系統之建築資訊管理與視覺化：以臺大為例</div>
           <div class="pub-authors">Singh, A. K., Tu, S.-W., <strong>Chang, Y.-T.</strong>, &amp; Hsieh, S.-H.</div>
           <div class="pub-meta">2022 · <em>CONVR</em></div>
+          <p class="pub-summary pub-zh" lang="zh-Hant">以臺大土木研究大樓為例，將政府新推出的建築能效評估基準與實地調查所得的耗能估算存入BIM模型，並在網頁上以圖表呈現，協助管理者與使用者了解大樓的用電樣貌。</p>
+          <p class="pub-summary pub-en" lang="en">Taiwan&#x27;s new Building Energy-efficiency Rating System is untested on university buildings. A BIM model of NTU&#x27;s Civil Engineering Research Building stored zone-level energy baselines and survey-based estimates, compared and displayed in a web viewer.</p>
         </article>
         <article class="pub-item">
           <a class="pub-title" href="https://www.researchgate.net/publication/368245821_PARAMETRIC_DESIGN_OF_SOLAR_PARKING_LOT_LAYOUT_WITH_EVOLUTIONARY_OPTIMIZATION_-A_CASE_STUDY_OF_NATIONAL_TAIWAN_UNIVERSITY" target="_blank" rel="noopener">Parametric Design Of Solar Parking Lot Layout With Evolutionary Optimization -a Case Study Of National Taiwan University</a>
+          <div class="pub-zh-title pub-zh" lang="zh-Hant">以演化最佳化進行太陽能停車場配置之參數化設計：以臺大為例</div>
           <div class="pub-authors">Sierra, M.E., Gupta, B., <strong>Chang, Y.-T.</strong>, &amp; Hsieh, S.-H.</div>
           <div class="pub-meta">2022 · <em>CONVR</em></div>
+          <p class="pub-summary pub-zh" lang="zh-Hant">停車場加裝太陽能棚架時，車位數與發電量常互相牽制。研究以臺大公館停車場為例，用參數化設計與演化演算法自動比較多種配置，找出兼顧車位與發電的方案，供設計初期參考。</p>
+          <p class="pub-summary pub-en" lang="en">Solar carports must balance parking spaces against power output. A parametric design, solar analysis and evolutionary optimization workflow was applied to NTU&#x27;s Gongguan parking lot; layouts facing south-south-west generated the most power.</p>
         </article>
         <article class="pub-item">
           <a class="pub-title" href="https://www.researchgate.net/publication/368245650_IDENTIFYING_OBSTACLES_FOR_SOLAR_PANEL_INSTALLATION_ON_BUILDING_ROOFTOPS_UTILIZING_SATELLITE_IMAGERY_AND_COMPUTER_VISION_MODELS_-A_CASE_STUDY_OF_NATIONAL_TAIWAN_UNIVERSITY" target="_blank" rel="noopener">Identifying Obstacles For Solar Panel Installation On Building Rooftops Utilizing Satellite Imagery And Computer Vision Models -a Case Study Of National Taiwan University</a>
+          <div class="pub-zh-title pub-zh" lang="zh-Hant">運用衛星影像與電腦視覺模型辨識建築屋頂設置太陽能板之障礙物：以臺大為例</div>
           <div class="pub-authors">Lin, P.-H., Chen, K.-C., <strong>Chang, Y.-T.</strong>, &amp; Hsieh, S.-H.</div>
           <div class="pub-meta">2022 · <em>CONVR</em></div>
+          <p class="pub-summary pub-zh" lang="zh-Hant">屋頂上的冷卻水塔、管線等設備會占用設置太陽能板的空間。研究以臺大建物航照影像訓練AI辨識模型找出這些障礙物，估算臺大各校區約89.5%的屋頂面積可設置太陽能板。</p>
+          <p class="pub-summary pub-en" lang="en">Cooling towers and pipes on rooftops limit where solar panels can go. A Mask R-CNN model trained on aerial images of NTU roofs detected these obstacles; about 89.5% of rooftop area across NTU campuses was estimated as installable.</p>
         </article>
         <article class="pub-item">
           <a class="pub-title" href="https://www.researchgate.net/publication/378760920_A_Digital_Twin_Platform_Based_on_3D_Building_Models_and_Smart_IoT_for_a_Climate-Resilient_Campus_A_Case_Study_of_National_Taiwan_University" target="_blank" rel="noopener">A Digital Twin Platform Based on 3D Building Models and Smart IoT for A Climate-Resilient Campus: A Case Study of National Taiwan University</a>
+          <div class="pub-zh-title pub-zh" lang="zh-Hant">結合3D建築模型與智慧IoT之氣候韌性校園數位孿生平台：以臺大為例</div>
           <div class="pub-authors">Chen, K. C., <strong>Chang, Y. T.</strong>, &amp; Hsieh, S. H.</div>
           <div class="pub-meta">2023 · <em>i3CE</em></div>
+          <p class="pub-summary pub-zh" lang="zh-Hant">研究為臺大校園建立網頁版數位孿生平台，整合3D建物、樹木與即時空氣品質及溫度感測資料，可模擬新建大樓造成的遮陰並在高溫時即時示警，協助打造能因應氣候變遷的校園。</p>
+          <p class="pub-summary pub-en" lang="en">A web-based digital twin of NTU&#x27;s campus links 3D buildings and trees with live IoT air-quality and temperature sensors, letting managers simulate shadows cast by new buildings and receive real-time comfort alerts.</p>
         </article>
         <article class="pub-item">
           <a class="pub-title" href="https://www.researchgate.net/publication/378535410_Building_Rooftop_Analysis_for_Solar_Panel_Installation_Through_Point_Cloud_Classification_-_A_Case_Study_of_National_Taiwan_University" target="_blank" rel="noopener">Building rooftop analysis for solar panel installation through point cloud classification - A case study of National Taiwan University</a>
+          <div class="pub-zh-title pub-zh" lang="zh-Hant">以點雲分類進行建築屋頂太陽能板設置分析：以臺大為例</div>
           <div class="pub-authors">Pal, A., <strong>Chang, Y. T.</strong>, Chen, C. W., Wu, C. H., Kumar, P., &amp; Hsieh, S. H.</div>
           <div class="pub-meta">2023 · <em>CONVR</em></div>
+          <p class="pub-summary pub-zh" lang="zh-Hant">平面影像難以判斷屋頂坡度與建物高度。研究以無人機光達掃描臺大校總區，結合GIS與深度學習分類點雲，估算各棟屋頂坡度與高度，判斷是否適合設置太陽能板並呈現在校園地圖上。</p>
+          <p class="pub-summary pub-en" lang="en">Image-based rooftop checks miss roof slope and building height. Drone LiDAR point clouds of NTU&#x27;s main campus were classified with GIS maps and deep learning to estimate both and rate each roof&#x27;s solar suitability.</p>
         </article>
         <article class="pub-item">
           <a class="pub-title" href="https://www.researchgate.net/publication/394943391_An_Information_Integration_Platform_for_Visualizing_Campus_Sustainability_with_Digital_Twin-A_Case_Study_of_National_Taiwan_University" target="_blank" rel="noopener">An Information Integration Platform for Visualizing Campus Sustainability with Digital Twin—A Case Study of National Taiwan University</a>
+          <div class="pub-zh-title pub-zh" lang="zh-Hant">以數位孿生視覺化校園永續之資訊整合平台：以臺大為例</div>
           <div class="pub-authors"><strong>Chang, Y. T.</strong>, Wu, T. H., &amp; Hsieh, S. H.</div>
           <div class="pub-meta">2025 · <em>DFBI</em></div>
+          <p class="pub-summary pub-zh" lang="zh-Hant">為臺大建立校園永續資訊整合平台，讓各單位上傳、審核並分享能源等環境資料，依表格、地圖與3D模型分層呈現並發布至雲端儀表板，促進資訊透明與決策。</p>
+          <p class="pub-summary pub-en" lang="en">Develops an NTU campus data platform where offices upload, approve and share sustainability data as tables, GIS maps or 3D models, and publish it to dashboards such as Power BI and ArcGIS.</p>
         </article>
         <article class="pub-item">
           <div class="pub-title">Demystifying University Sustainability Rankings: Insights and Guidance for Higher Education Institutions</div>
+          <div class="pub-zh-title pub-zh" lang="zh-Hant">解析大學永續排名：給高等教育機構的洞見與指引</div>
           <div class="pub-meta">2025 · <em>ISDRS</em></div>
+          <p class="pub-summary pub-zh" lang="zh-Hant">比較UI GreenMetric、STARS、THE影響力排名與QS永續排名四大系統的SDG涵蓋、資料蒐集方式及校內各單位負擔，協助大學選擇合適排名並規劃投入資源。</p>
+          <p class="pub-summary pub-en" lang="en">Compares four university sustainability rankings (UI GreenMetric, STARS, THE Impact Rankings, QS) on SDG coverage, data methods, workload and stakeholder roles, to help universities choose rankings and plan participation.</p>
         </article>
       </div>
     </div>

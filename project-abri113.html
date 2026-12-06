@@ -601,6 +601,11 @@
     .tool-card { grid-template-columns: 1fr; gap: 24px; padding: 20px; }
     .tool-name { font-size: 20px; }
   }
+  /* ============ PAPER BRIEFS (shared) ============ */
+  html[lang="en"] .pub-zh { display: none; }
+  html[lang="zh-Hant"] .pub-en { display: none; }
+  .pub-zh-title { font-size: 15px; font-weight: 700; line-height: 1.45; color: var(--jade); margin: 4px 0 6px; }
+  .pub-summary { font-size: 14px; line-height: 1.65; color: var(--forest-2); margin-top: 8px; max-width: 72ch; }
 
   /* ============ FOOTER ============ */
   footer {
@@ -753,6 +758,11 @@
   @media (min-width: 901px) {
     .footer-grid { grid-template-columns: 1fr 1fr 1fr 1.7fr 1.2fr 1fr; gap: 40px; }
   }
+  /* ============ PAPER BRIEFS (shared) ============ */
+  html[lang="en"] .pub-zh { display: none; }
+  html[lang="zh-Hant"] .pub-en { display: none; }
+  .pub-zh-title { font-size: 15px; font-weight: 700; line-height: 1.45; color: var(--jade); margin: 4px 0 6px; }
+  .pub-summary { font-size: 14px; line-height: 1.65; color: var(--forest-2); margin-top: 8px; max-width: 72ch; }
 </style>
 </head>
 <body>
@@ -941,8 +951,11 @@
       <div class="pubs-list">
         <article class="pub-item">
           <a class="pub-title" href="https://www.researchgate.net/publication/390101355_Development_and_Application_of_an_Enhanced_Building_Circularity_Indicator_A_Pilot_Study_in_Taiwan" target="_blank" rel="noopener">Development and Application of an Enhanced Building Circularity Indicator: A Pilot Study in Taiwan</a>
+          <div class="pub-zh-title pub-zh" lang="zh-Hant">強化型建築循環性指標之發展與應用：臺灣示範案例研究</div>
           <div class="pub-authors"><strong>Chang, Y. T.</strong>, &amp; Hsieh, S. H.</div>
           <div class="pub-meta">2025 · <em>Journal of Cleaner Production</em></div>
+          <p class="pub-summary pub-zh" lang="zh-Hant">提出「強化型建築循環性指標」，納入輕量化設計、回收層級、模組化與全生命週期等因子，並以臺糖循環住宅園區驗證；以重量計算的循環性分數為0.47（滿分1），以經濟價值計算則為0.58。</p>
+          <p class="pub-summary pub-en" lang="en">Proposes an Enhanced Building Circularity Indicator that adds lightweight design, recycling level, modularity and whole-lifecycle factors, and tests it on Taiwan&#x27;s Taisugar Circular Village, which scored 0.47 (on a 0–1 scale) by mass and 0.58 by economic value.</p>
         </article>
       </div>
     </div>

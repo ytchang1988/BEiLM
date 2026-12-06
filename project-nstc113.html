@@ -601,6 +601,11 @@
     .tool-card { grid-template-columns: 1fr; gap: 24px; padding: 20px; }
     .tool-name { font-size: 20px; }
   }
+  /* ============ PAPER BRIEFS (shared) ============ */
+  html[lang="en"] .pub-zh { display: none; }
+  html[lang="zh-Hant"] .pub-en { display: none; }
+  .pub-zh-title { font-size: 15px; font-weight: 700; line-height: 1.45; color: var(--jade); margin: 4px 0 6px; }
+  .pub-summary { font-size: 14px; line-height: 1.65; color: var(--forest-2); margin-top: 8px; max-width: 72ch; }
 
   /* ============ FOOTER ============ */
   footer {
@@ -753,6 +758,11 @@
   @media (min-width: 901px) {
     .footer-grid { grid-template-columns: 1fr 1fr 1fr 1.7fr 1.2fr 1fr; gap: 40px; }
   }
+  /* ============ PAPER BRIEFS (shared) ============ */
+  html[lang="en"] .pub-zh { display: none; }
+  html[lang="zh-Hant"] .pub-en { display: none; }
+  .pub-zh-title { font-size: 15px; font-weight: 700; line-height: 1.45; color: var(--jade); margin: 4px 0 6px; }
+  .pub-summary { font-size: 14px; line-height: 1.65; color: var(--forest-2); margin-top: 8px; max-width: 72ch; }
 </style>
 </head>
 <body>
@@ -932,23 +942,35 @@
       <div class="pubs-list">
         <article class="pub-item">
           <a class="pub-title" href="https://www.researchgate.net/publication/383399579_Building_Archetype_Identification_and_Modeling_for_Material_Stock_Estimation_of_RC_Buildings_A_Conceptual_Framework_and_Case_Study_in_Shezidao" target="_blank" rel="noopener">Building Archetype Identification and Modeling for Material Stock Estimation of RC Buildings: A Conceptual Framework and Case Study in Shezidao</a>
+          <div class="pub-zh-title pub-zh" lang="zh-Hant">RC建築材料存量估算之建築原型辨識與建模：概念框架與社子島案例</div>
           <div class="pub-authors">Pinsotes, A. D., Intan, T., Ali, A. G. J., <strong>Chang, Y.-T.</strong>, &amp; Hsieh, S.-H.</div>
           <div class="pub-meta">2024 · <em>SCEM</em></div>
+          <p class="pub-summary pub-zh" lang="zh-Hant">要掌握城市既有建築裡存放多少建材並不容易。研究以社子島1,074棟RC建築為例，用分群演算法歸納出34種典型建築並以BIM建模，估算混凝土、鋼材等材料存量，作為循環經濟規劃的基礎。</p>
+          <p class="pub-summary pub-en" lang="en">Estimating materials held in a city&#x27;s existing buildings is laborious. K-means clustering grouped 1,074 reinforced-concrete buildings in Taipei&#x27;s Shezidao into 34 archetypes, modeled in BIM to estimate their concrete, steel, glass and aluminum stock.</p>
         </article>
         <article class="pub-item">
           <a class="pub-title" href="https://www.researchgate.net/publication/391275488_Building_Energy_Simulation_Tools_for_Parametric_Modeling_of_Building_Archetypes_A_comparative_study" target="_blank" rel="noopener">Building Energy Simulation Tools for Parametric Modeling of Building Archetypes: A Comparative Study</a>
+          <div class="pub-zh-title pub-zh" lang="zh-Hant">建築原型參數化建模之建築能源模擬工具比較研究</div>
           <div class="pub-authors">Chang, J. C., <strong>Chang, Y. T.</strong>, &amp; Hsieh, S. H.</div>
           <div class="pub-meta">2025 · <em>CAADRIA</em></div>
+          <p class="pub-summary pub-zh" lang="zh-Hant">以27種臺北常見建築量體，比較Rhino-HoneyBee與Revit-Insight兩套參數化能源模擬工具。結果顯示改善窗戶的節能效果最大，而HoneyBee的模擬結果較為一致。</p>
+          <p class="pub-summary pub-en" lang="en">Compares two parametric energy-simulation routes, Rhino-HoneyBee and Revit-Insight, on 27 Taipei building archetypes; window-related measures saved the most energy, and HoneyBee gave more consistent results.</p>
         </article>
         <article class="pub-item">
           <a class="pub-title" href="https://www.researchgate.net/publication/398990692_Parametric_Modelling_for_Rapid_Estimation_and_Comparison_of_the_Main_Material_Usages_and_Environmental_Impacts_of_Urban_Building_Stocks?_sg%5B0%5D=aA5KGgnnCh0Ee3eXq9hBkGk_SyzVrdnWxkqCdD9RUVvJkZJAsX_GPiOTJ8C9VVVeStXPP5yRUEbW12MMoci7Yli3bp_5K1iC6zcSRk3U.GQuHeZzYfSY3-eW3BnBHS5m4tggU3A1bZvbdCEO3r6d7BOrkRI026owCt_Ij-ZJL0g3AmFvX9Kzv__Qe5jnwtw&amp;_tp=eyJjb250ZXh0Ijp7ImZpcnN0UGFnZSI6ImhvbWUiLCJwYWdlIjoicHJvZmlsZSIsInByZXZpb3VzUGFnZSI6InByb2ZpbGUiLCJwb3NpdGlvbiI6InBhZ2VDb250ZW50In19" target="_blank" rel="noopener">Parametric Modeling for Estimating Material Uses and Environmental Impacts of Urban Building Stocks</a>
+          <div class="pub-zh-title pub-zh" lang="zh-Hant">以參數化建模估算都市建築存量之材料用量與環境衝擊</div>
           <div class="pub-authors"><strong>Chang, Y. T.</strong>, Zhang, S. J., Yang, C. T., &amp; Hsieh, S. H.</div>
           <div class="pub-meta">2025 · <em>SBE</em></div>
+          <p class="pub-summary pub-zh" lang="zh-Hant">以參數化建模比較臺灣常見住宅採鋼筋混凝土、鋼構或木構時的材料用量、建材碳排與循環性，並延伸到臺北社子島街廓尺度；結果顯示木構碳排最低、鋼筋混凝土最高。</p>
+          <p class="pub-summary pub-en" lang="en">Uses Dynamo-based parametric models of common Taiwanese housing types to compare material use, embodied carbon and circularity of concrete, steel and mass-timber buildings, from single buildings up to a Shezidao (Taipei) site layout.</p>
         </article>
         <article class="pub-item">
           <a class="pub-title" href="https://www.researchgate.net/publication/397981791_Automatic_Extraction_and_Integration_of_Building_Window-to-Wall_Ratio_Data" target="_blank" rel="noopener">Automatic Extraction and Integration of Building Window-to-Wall Ratio Data</a>
+          <div class="pub-zh-title pub-zh" lang="zh-Hant">建築窗牆比資料之自動擷取與整合</div>
           <div class="pub-authors">Tsai, M. S., Han, J. Y., &amp; <strong>Chang, Y. T.</strong></div>
           <div class="pub-meta">2025 · <em>IGRASS</em></div>
+          <p class="pub-summary pub-zh" lang="zh-Hant">結合Google街景影像與深度學習模型，嘗試自動估算臺北建築的窗牆比，以支援建築節能評估；初步測試發現以巴黎街景訓練的窗戶辨識模型在臺灣效果不佳，需建立在地資料。</p>
+          <p class="pub-summary pub-en" lang="en">Proposes combining Google Street View images with PIDNet and YOLOv8 to estimate building window-to-wall ratios across Taipei; early tests in Da&#x27;an District found a window detector trained on Paris street views performed poorly on Taiwanese facades.</p>
         </article>
       </div>
     </div>

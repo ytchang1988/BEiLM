@@ -633,6 +633,11 @@
   @media (min-width: 901px) {
     .footer-grid { grid-template-columns: 1fr 1fr 1fr 1.7fr 1.2fr 1fr; gap: 40px; }
   }
+  /* ============ PAPER BRIEFS (shared) ============ */
+  html[lang="en"] .pub-zh { display: none; }
+  html[lang="zh-Hant"] .pub-en { display: none; }
+  .pub-zh-title { font-size: 15px; font-weight: 700; line-height: 1.45; color: var(--jade); margin: 4px 0 6px; }
+  .pub-summary { font-size: 14px; line-height: 1.65; color: var(--forest-2); margin-top: 8px; max-width: 72ch; }
 </style>
 </head>
 <body>
@@ -794,13 +799,19 @@
       <div class="pubs-list">
         <article class="pub-item">
           <a class="pub-title" href="https://www.researchgate.net/publication/338810062_A_review_of_Building_Information_Modeling_research_for_green_building_design_through_building_performance_analysis" target="_blank" rel="noopener">A review of Building Information Modeling research for green building design through building performance analysis</a>
+          <div class="pub-zh-title pub-zh" lang="zh-Hant">透過建築性能分析支援綠建築設計之BIM研究回顧</div>
           <div class="pub-authors"><strong>Chang, Y. T.</strong>, &amp; Hsieh, S. H.</div>
           <div class="pub-meta">2020 · <em>Journal of Information Technology in Construction</em></div>
+          <p class="pub-summary pub-zh" lang="zh-Hant">回顧80篇以BIM進行建築性能分析、輔助綠建築設計的研究，發現多集中於能源與熱環境、綠建築評估及成本效益分析，風與通風、聲學、用水效率則少有探討，跨軟體資料交換的應用也仍有限。</p>
+          <p class="pub-summary pub-en" lang="en">Reviews 80 publications on how BIM supports green building design through performance analysis; energy, green-rating and cost studies dominate, while wind and ventilation, acoustics and water efficiency get little attention, and few studies exchange data between tools.</p>
         </article>
         <article class="pub-item">
           <a class="pub-title" href="https://www.researchgate.net/publication/390217146_BIM-based_approach_for_analyzing_carbon_emissions_of_residential_buildings_in_India" target="_blank" rel="noopener">BIM-based approach for analyzing carbon emissions of residential buildings in India</a>
+          <div class="pub-zh-title pub-zh" lang="zh-Hant">以BIM分析印度住宅建築碳排放之方法</div>
           <div class="pub-authors">Mishra, B., Shanmugapriya, T., Hsieh, S. H., <strong>Chang, Y. T.</strong>, &amp; Pal, A.</div>
           <div class="pub-meta">2025 · <em>Innovative Infrastructure Solutions</em></div>
+          <p class="pub-summary pub-zh" lang="zh-Hant">運用BIM能源模擬，在印度5種氣候區檢驗一棟典型住宅的設計調整與太陽能、風力發電方案，模擬顯示各地營運階段碳排放可減少約51%至76%。</p>
+          <p class="pub-summary pub-en" lang="en">Uses BIM energy simulation (Revit and Green Building Studio) to test design changes and solar and wind power for a typical Indian house in five climates; simulated operational carbon emissions dropped by about 51% (Kolkata) to 76% (Tumakuru).</p>
         </article>
       </div>
     </div>
@@ -814,36 +825,57 @@
         </article>
         <article class="pub-item">
           <a class="pub-title" href="https://www.researchgate.net/publication/333758467_A_BIM-Enabled_Design_Method_for_Green_Plantation_on_Building_Sites?_sg%5B0%5D=SBbaBscdtxmNxtuongZKtrtDOMz7rCN5vYLYzDTj7ciGtTuiotbHgDv4ezuIUrfd7odook509Lb7_cB3S_DDVCIJKTzX8oJb8g6FkCKd.NTe3jgVhX12LzO35YyNdqgFAr9A0fzoofoFqPNJ9oMC9eKL_rnATeBVZHcIs8aubo51wdph06BCuLoSOnyWAKA" target="_blank" rel="noopener">A BIM-Enabled Design Method for Green Plantation on Building Sites</a>
+          <div class="pub-zh-title pub-zh" lang="zh-Hant">BIM賦能之建築基地綠化植栽設計方法</div>
           <div class="pub-authors">Chou, C. C., <strong>Chang, Y. T.</strong>, &amp; Hsieh, S. H.</div>
           <div class="pub-meta">2019 · <em>i3CE</em></div>
+          <p class="pub-summary pub-zh" lang="zh-Hant">現行綠建築規範以簡易公式估算植栽固碳量，未考慮日照與植物種類。本研究結合BIM日照模擬與植物資料庫，協助設計者為不同日照區位挑選合適植物，讓固碳估算更貼近實際。</p>
+          <p class="pub-summary pub-en" lang="en">Taiwan’s green building code estimates plant CO2 capture with a simple manual formula that ignores sunlight and plant species. Proposes a BIM-enabled workflow combining 3D sunlight simulation, a plant database and IPCC-based formulas for more realistic estimates.</p>
         </article>
         <article class="pub-item">
           <a class="pub-title" href="https://www.researchgate.net/publication/342925190_A_Framework_for_Utilization_of_Occupants&#x27;_Trajectory_Data_to_Enhance_Building_Management?_sg%5B0%5D=SBbaBscdtxmNxtuongZKtrtDOMz7rCN5vYLYzDTj7ciGtTuiotbHgDv4ezuIUrfd7odook509Lb7_cB3S_DDVCIJKTzX8oJb8g6FkCKd.NTe3jgVhX12LzO35YyNdqgFAr9A0fzoofoFqPNJ9oMC9eKL_rnATeBVZHcIs8aubo51wdph06BCuLoSOnyWAKA" target="_blank" rel="noopener">A Framework for Utilization of Occupants’ Trajectory Data to Enhance Building Management</a>
+          <div class="pub-zh-title pub-zh" lang="zh-Hant">運用建築使用者軌跡資料以強化建築管理之架構</div>
           <div class="pub-authors">Hsu, S. H., Han, W., <strong>Chang, Y. T.</strong>, Chan, Y. C., &amp; Hsieh, S. H.</div>
           <div class="pub-meta">2020 · <em>ICCCBE</em></div>
+          <p class="pub-summary pub-zh" lang="zh-Hant">回顧相關文獻，整理使用者移動軌跡資料在安全、空間與能源管理上的應用，提出一套架構，協助管理者依用途、監測區域與隱私考量，決定該蒐集哪些資料、採用何種偵測技術。</p>
+          <p class="pub-summary pub-en" lang="en">Reviews studies on tracking occupant movement in buildings and proposes a framework that helps building managers decide what trajectory data to collect, weighing purpose, area, processing, granularity and privacy, and which sensing technologies fit.</p>
         </article>
         <article class="pub-item">
           <a class="pub-title" href="https://www.researchgate.net/publication/395473493_Structural_Elements_Efficiency_and_Carbon_Emission_Reduction_of_Taiwanese_RC_Buildings_through_Base_Isolation_Implementation" target="_blank" rel="noopener">Structural Elements Efficiency and Carbon Emission Reduction of Taiwanese RC Buildings through Base Isolation Implementation</a>
+          <div class="pub-zh-title pub-zh" lang="zh-Hant">導入隔震設計之臺灣RC建築結構構件效率與減碳效益</div>
           <div class="pub-authors">Elsantio, R. V., Wibowo, D. C. R., Sapitri, D., <strong>Chang, Y. T.</strong>, &amp; Hsieh, S. H.</div>
           <div class="pub-meta">2025 · <em>SCEM</em></div>
+          <p class="pub-summary pub-zh" lang="zh-Hant">以一棟假想位於臺北的七層RC社會住宅為例，比較傳統基礎與鉛心橡膠隔震設計，發現隔震可縮小梁柱尺寸，混凝土減少約26%、鋼筋減少約38%，整體隱含碳降低28.78%。</p>
+          <p class="pub-summary pub-en" lang="en">Compares fixed-base and lead-rubber-bearing base-isolated designs of a hypothetical seven-story RC social housing building in Taipei; isolation allowed smaller beams and columns, cutting concrete 26.44%, rebar 38.40%, and embodied carbon 28.78%.</p>
         </article>
         <article class="pub-item">
           <div class="pub-title">A BIM-based Embodied Carbon Footprint Evaluation and Visualization Tool for Assisting Low Carbon Interior Design</div>
+          <div class="pub-zh-title pub-zh" lang="zh-Hant">輔助低碳室內設計之BIM隱含碳足跡評估與視覺化工具</div>
           <div class="pub-meta">2025 · <em>CECAR</em></div>
+          <p class="pub-summary pub-zh" lang="zh-Hant">室內裝修更新頻繁，碳排放會逐次累積。研究開發Revit外掛，串接臺灣室內裝修碳足跡資料庫，自動計算並以3D標示高碳構件、提出低碳替代方案，並於臺糖循環住宅園區示範屋試用。</p>
+          <p class="pub-summary pub-en" lang="en">Interior fit-outs are renewed often, so their embodied carbon adds up. Developed Revit plugins that link BIM with Taiwan&#x27;s interior-renovation carbon footprint database, highlight carbon hotspots in 3D, and suggest lower-carbon alternatives.</p>
         </article>
         <article class="pub-item">
           <a class="pub-title" href="https://www.researchgate.net/publication/405355415_GRACE_Green_Reasoning_and_Cost_Evaluation_Framework_Using_BIM_AI_and_Knowledge_Graphs_for_Building_Lifecycles" target="_blank" rel="noopener">GRACE: Green Reasoning and Cost Evaluation Framework Using BIM, AI, and Knowledge Graphs for Building Lifecycles</a>
+          <div class="pub-zh-title pub-zh" lang="zh-Hant">GRACE：結合BIM、AI與知識圖譜之建築生命週期綠色推理與成本評估框架</div>
           <div class="pub-authors">Singh, A. K., <strong>Chang, Y. T.</strong>, &amp; Hsieh, S. H.</div>
           <div class="pub-meta">2026 · <em>ICCCBE</em></div>
+          <p class="pub-summary pub-zh" lang="zh-Hant">開發GRACE框架，由多個AI代理人整合建築模型、環境衝擊與成本資料，讓使用者以自然語言查詢建材的碳排與成本取捨；測試中建築資訊查詢正確率達86%，成本類查詢則較弱。</p>
+          <p class="pub-summary pub-en" lang="en">Proposes GRACE, in which LLM agents build and query linked BIM, environmental, and cost knowledge graphs to weigh building life-cycle carbon and cost; tests reached 86% BIM query accuracy, while cost queries lagged at 65%.</p>
         </article>
         <article class="pub-item">
           <a class="pub-title" href="https://www.researchgate.net/publication/408111727_Evaluating_Carbon_Payback_Period_in_Parametric_Facade_Optimization_Using_Genetic_Algorithms_and_Multi-Criteria_Decision-Making" target="_blank" rel="noopener">Evaluating Carbon Payback Period in Parametric Facade Optimization Using Genetic Algorithms and Multi-Criteria Decision-Making</a>
+          <div class="pub-zh-title pub-zh" lang="zh-Hant">以基因演算法與多準則決策評估參數化立面最佳化之碳回收期</div>
           <div class="pub-authors">Sapitri, D., <strong>Chang, Y. T.</strong>, &amp; Hsieh, S. H.</div>
           <div class="pub-meta">2026 · <em>ISARC</em></div>
+          <p class="pub-summary pub-zh" lang="zh-Hant">以臺北辦公大樓為例，用參數化設計與演算法找出兼顧節能、採光與全生命週期碳排的立面方案，並計算遮陽等新增建材的碳排需幾年才能回收；最平衡的方案約6.39年。</p>
+          <p class="pub-summary pub-en" lang="en">Optimizes facade designs for a Taipei office building to balance energy, daylight, and life-cycle carbon, adding carbon payback period as a measure; the most balanced design offset its extra embodied carbon in 6.39 years.</p>
         </article>
         <article class="pub-item">
           <div class="pub-title">Ontology- and Knowledge Graph–Enabled BIM for Building Energy Digital Twins: A Review</div>
+          <div class="pub-zh-title pub-zh" lang="zh-Hant">以本體論與知識圖譜強化BIM之建築能源數位孿生：文獻回顧</div>
           <div class="pub-meta">2026 · <em>BDTSC</em></div>
+          <p class="pub-summary pub-zh" lang="zh-Hant">回顧31篇結合BIM與本體論、知識圖譜的建築能源研究，發現領域正從單純的資料交換走向以知識圖譜為核心的建築能源數位孿生，並指出五項待解決的研究缺口。</p>
+          <p class="pub-summary pub-en" lang="en">Reviews 31 studies that combine BIM with ontologies or knowledge graphs for building energy, tracing a shift toward knowledge-graph-based building energy digital twins and identifying five research gaps.</p>
         </article>
       </div>
     </div>

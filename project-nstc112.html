@@ -601,6 +601,11 @@
     .tool-card { grid-template-columns: 1fr; gap: 24px; padding: 20px; }
     .tool-name { font-size: 20px; }
   }
+  /* ============ PAPER BRIEFS (shared) ============ */
+  html[lang="en"] .pub-zh { display: none; }
+  html[lang="zh-Hant"] .pub-en { display: none; }
+  .pub-zh-title { font-size: 15px; font-weight: 700; line-height: 1.45; color: var(--jade); margin: 4px 0 6px; }
+  .pub-summary { font-size: 14px; line-height: 1.65; color: var(--forest-2); margin-top: 8px; max-width: 72ch; }
 
   /* ============ FOOTER ============ */
   footer {
@@ -753,6 +758,11 @@
   @media (min-width: 901px) {
     .footer-grid { grid-template-columns: 1fr 1fr 1fr 1.7fr 1.2fr 1fr; gap: 40px; }
   }
+  /* ============ PAPER BRIEFS (shared) ============ */
+  html[lang="en"] .pub-zh { display: none; }
+  html[lang="zh-Hant"] .pub-en { display: none; }
+  .pub-zh-title { font-size: 15px; font-weight: 700; line-height: 1.45; color: var(--jade); margin: 4px 0 6px; }
+  .pub-summary { font-size: 14px; line-height: 1.65; color: var(--forest-2); margin-top: 8px; max-width: 72ch; }
 </style>
 </head>
 <body>
@@ -941,8 +951,11 @@
       <div class="pubs-list">
         <article class="pub-item">
           <a class="pub-title" href="https://www.researchgate.net/publication/389829581_A_Digital_Twin_Platform_Based_on_Building_Information_Models_and_Smart_Sensors_for_a_Net_Zero_Energy_Circular_and_WELL_Campus-_a_Case_Study_of_National_Taiwan_University" target="_blank" rel="noopener">A Digital Twin Platform Based on Building Information Models and Smart Sensors for a Net Zero Energy, Circular and WELL Campus- A Case Study of National Taiwan University</a>
+          <div class="pub-zh-title pub-zh" lang="zh-Hant">結合建築資訊模型與智慧感測器之數位孿生平台：邁向淨零耗能、循環與WELL校園——以臺大為例</div>
           <div class="pub-authors"><strong>Chang, Y. T.</strong>, Kuo, W. L., Wu, T. H., &amp; Hsieh, S. H.</div>
           <div class="pub-meta">2024 · <em>ICCCBE</em></div>
+          <p class="pub-summary pub-zh" lang="zh-Hant">以臺大土木研究大樓為例，將建築3D模型與智慧電表及室內溫濕度、照度感測器串連，建立雲端數位孿生平台，協助校園管理能源、室內環境與財產設備。</p>
+          <p class="pub-summary pub-en" lang="en">Builds a BIM-based digital twin of NTU&#x27;s Civil Engineering Research Building, linking smart meters and indoor sensors to a cloud 3D model to manage energy use, indoor environment and property records.</p>
         </article>
         <article class="pub-item">
           <a class="pub-title" href="https://www.researchgate.net/publication/397656572_A_Review_on_the_Interactions_Between_Human_and_Digital_Twin_for_Building_Operations?_sg%5B0%5D=aA5KGgnnCh0Ee3eXq9hBkGk_SyzVrdnWxkqCdD9RUVvJkZJAsX_GPiOTJ8C9VVVeStXPP5yRUEbW12MMoci7Yli3bp_5K1iC6zcSRk3U.GQuHeZzYfSY3-eW3BnBHS5m4tggU3A1bZvbdCEO3r6d7BOrkRI026owCt_Ij-ZJL0g3AmFvX9Kzv__Qe5jnwtw&amp;_tp=eyJjb250ZXh0Ijp7ImZpcnN0UGFnZSI6ImhvbWUiLCJwYWdlIjoicHJvZmlsZSIsInByZXZpb3VzUGFnZSI6InByb2ZpbGUiLCJwb3NpdGlvbiI6InBhZ2VDb250ZW50In19" target="_blank" rel="noopener">A Review on the Interactions Between Human and Digital Twin for Building Operations</a>
@@ -951,16 +964,25 @@
         </article>
         <article class="pub-item">
           <a class="pub-title" href="https://www.researchgate.net/publication/391275650_Streamlining_Sensor_Registration_and_Updating_Process_in_BIM-based_Digital_Twins" target="_blank" rel="noopener">Streamlining Sensor Registration and Updating Process in BIM-based Digital Twins</a>
+          <div class="pub-zh-title pub-zh" lang="zh-Hant">簡化BIM數位孿生中的感測器註冊與更新流程</div>
           <div class="pub-authors">Fu, C. W., Wu, T. H., <strong>Chang, Y. T.</strong>, &amp; Hsieh, S. H.</div>
           <div class="pub-meta">2025 · <em>ICCBEI</em></div>
+          <p class="pub-summary pub-zh" lang="zh-Hant">開發一套網頁平台，讓管理者、感測器安裝者與一般使用者分工合作，不需會操作BIM軟體也能在模型中標定感測器並上傳數據，降低數位孿生的建置與維護門檻。</p>
+          <p class="pub-summary pub-en" lang="en">Proposes a web platform where building managers, sensor installers and viewers can place sensors in a BIM model and upload their data without modeling skills, demonstrated in NTU&#x27;s Civil Engineering Research Building.</p>
         </article>
         <article class="pub-item">
           <div class="pub-title">A Review on Scan to BIM for Building Energy Retrofit</div>
+          <div class="pub-zh-title pub-zh" lang="zh-Hant">Scan to BIM應用於建築節能改造之文獻回顧</div>
           <div class="pub-meta">2026 · <em>ICCCBE</em></div>
+          <p class="pub-summary pub-zh" lang="zh-Hant">回顧23篇以3D掃描建立BIM模型並用於建築節能模擬的研究，發現此方法能讓既有建築的能耗模擬更貼近實況，但仍有人工作業多、設備昂貴與軟體難以互通等問題。</p>
+          <p class="pub-summary pub-en" lang="en">Reviews 23 studies linking Scan-to-BIM (modeling existing buildings from 3D scans) with building energy modeling for retrofits; it improves simulation fidelity, but manual work, tool costs, and software interoperability problems persist.</p>
         </article>
         <article class="pub-item">
           <div class="pub-title">An Integrated Workflow for Keeping Asset, Sensor, and Circuit-Meter Records Linked Across BIM Updates: A Single-Floor Case Study</div>
+          <div class="pub-zh-title pub-zh" lang="zh-Hant">BIM更新後維持資產、感測器與迴路電表紀錄連結之整合流程：單一樓層案例研究</div>
           <div class="pub-meta">2026 · <em>KKTHCNN</em></div>
+          <p class="pub-summary pub-zh" lang="zh-Hant">設施管理人員登錄的資產、感測器與電表資料，常因BIM模型改版而失去對應。研究在網頁版BIM平台訂定連結規則，並以臺大土木研究大樓一層樓測試，確認改版後資料仍正確對應。</p>
+          <p class="pub-summary pub-en" lang="en">Extends a browser-based BIM platform so asset, sensor, and circuit-meter records entered outside the model stay correctly linked after model revisions; a single-floor case at NTU confirmed the links held in all tested scenarios.</p>
         </article>
       </div>
     </div>

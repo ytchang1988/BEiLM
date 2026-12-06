@@ -601,6 +601,11 @@
     .tool-card { grid-template-columns: 1fr; gap: 24px; padding: 20px; }
     .tool-name { font-size: 20px; }
   }
+  /* ============ PAPER BRIEFS (shared) ============ */
+  html[lang="en"] .pub-zh { display: none; }
+  html[lang="zh-Hant"] .pub-en { display: none; }
+  .pub-zh-title { font-size: 15px; font-weight: 700; line-height: 1.45; color: var(--jade); margin: 4px 0 6px; }
+  .pub-summary { font-size: 14px; line-height: 1.65; color: var(--forest-2); margin-top: 8px; max-width: 72ch; }
 
   /* ============ FOOTER ============ */
   footer {
@@ -753,6 +758,11 @@
   @media (min-width: 901px) {
     .footer-grid { grid-template-columns: 1fr 1fr 1fr 1.7fr 1.2fr 1fr; gap: 40px; }
   }
+  /* ============ PAPER BRIEFS (shared) ============ */
+  html[lang="en"] .pub-zh { display: none; }
+  html[lang="zh-Hant"] .pub-en { display: none; }
+  .pub-zh-title { font-size: 15px; font-weight: 700; line-height: 1.45; color: var(--jade); margin: 4px 0 6px; }
+  .pub-summary { font-size: 14px; line-height: 1.65; color: var(--forest-2); margin-top: 8px; max-width: 72ch; }
 </style>
 </head>
 <body>
@@ -938,13 +948,19 @@
       <div class="pubs-list">
         <article class="pub-item">
           <a class="pub-title" href="https://www.researchgate.net/publication/353316950_How_does_transdisciplinary_knowledge_co-production_take_place_A_case_study_on_the_project_of_Decision_Making_Support_Platform_for_Sustainable_Taipei?_sg%5B0%5D=SBbaBscdtxmNxtuongZKtrtDOMz7rCN5vYLYzDTj7ciGtTuiotbHgDv4ezuIUrfd7odook509Lb7_cB3S_DDVCIJKTzX8oJb8g6FkCKd.NTe3jgVhX12LzO35YyNdqgFAr9A0fzoofoFqPNJ9oMC9eKL_rnATeBVZHcIs8aubo51wdph06BCuLoSOnyWAKA" target="_blank" rel="noopener">How does cross-disciplinary knowledge production take place? A case study on the project of “Decision Support Platform for Sustainable Taipei”</a>
+          <div class="pub-zh-title pub-zh" lang="zh-Hant">跨領域知識生產如何發生？以「永續臺北決策支援平台」計畫為例</div>
           <div class="pub-authors">Huang, L., <strong>Chang, Y. T.</strong>, Chen, K. C., Dong, Q., &amp; Hsieh, S. H.</div>
           <div class="pub-meta">2021 · <em>ISDRS</em></div>
+          <p class="pub-summary pub-zh" lang="zh-Hant">以臺大跨領域團隊與臺北市政府合作建置都市模擬平台的初期經驗為例，歸納出促成跨領域合作的五項關鍵因素，並指出能擁抱變化與創新的組織文化最為重要。</p>
+          <p class="pub-summary pub-en" lang="en">Reflects on the early stage of a multi-team project building an urban simulation platform with the Taipei City Government, identifying five factors behind transdisciplinary collaboration, above all an organizational culture open to change and innovation.</p>
         </article>
         <article class="pub-item">
           <a class="pub-title" href="https://www.researchgate.net/publication/355771489_The_Needs_and_Trends_of_Urban_Simulation_Platforms-A_Review" target="_blank" rel="noopener">The Needs and Trends of Urban Simulation Platforms-A Review</a>
+          <div class="pub-zh-title pub-zh" lang="zh-Hant">都市模擬平台的需求與趨勢：文獻回顧</div>
           <div class="pub-authors"><strong>Chang, Y. T.</strong>, Pal, A., Hackl, J., &amp; Hsieh, S. H.</div>
           <div class="pub-meta">2021 · <em>ISARC</em></div>
+          <p class="pub-summary pub-zh" lang="zh-Hant">回顧37個學術界開發的都市模擬平台，發現多數只聚焦單一領域與短期分析，實際應用於城市的案例也不多。文中建議未來平台應跨領域、可擴充、開放且易於互動。</p>
+          <p class="pub-summary pub-en" lang="en">Reviews 37 urban simulation platforms from academic literature, finding most focus on single sectors and short-term analysis with few city-level deployments, and calls for interdisciplinary, scalable, open and interactive platforms.</p>
         </article>
       </div>
     </div>

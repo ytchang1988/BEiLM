@@ -724,6 +724,11 @@
   @media (min-width: 901px) {
     .footer-grid { grid-template-columns: 1fr 1fr 1fr 1.7fr 1.2fr 1fr; gap: 40px; }
   }
+  /* ============ PAPER BRIEFS (shared) ============ */
+  html[lang="en"] .pub-zh { display: none; }
+  html[lang="zh-Hant"] .pub-en { display: none; }
+  .pub-zh-title { font-size: 15px; font-weight: 700; line-height: 1.45; color: var(--jade); margin: 4px 0 6px; }
+  .pub-summary { font-size: 14px; line-height: 1.65; color: var(--forest-2); margin-top: 8px; max-width: 72ch; }
 </style>
 </head>
 <body>
@@ -1397,6 +1402,9 @@
       time: col('Time'), venue: col(kind === 'journal' ? 'Publisher' : 'Conference'),
       title: col('Title'), cites: col('Citation'), ref: col('reference'),
       rg: col('ResearchGate'),
+      // Optional brief columns; the Abstract column is not published.
+      enBrief: Math.max(col('English Brief'), col('English Biref')),
+      zhTitle: col('中文標題'), zhBrief: col('中文簡述'),
     };
     const cell = (r, i) => (i >= 0 && r[i] ? r[i].trim() : '');
     let section = null;
@@ -1419,6 +1427,9 @@
         citationCount: Number.isNaN(cites) ? null : cites,
         // Only ResearchGate links are shown; other links in the sheet stay private.
         url: /^https:\/\/www\.researchgate\.net\//.test(rg) ? rg : null,
+        enBrief: cell(r, c.enBrief).replace(/\s+/g, ' '),
+        zhTitle: cell(r, c.zhTitle).replace(/\s+/g, ' '),
+        zhBrief: cell(r, c.zhBrief).replace(/\s+/g, ' '),
       });
     });
     return papers;
@@ -1495,8 +1506,11 @@
         <article class="pub-item">
           <div>
             ${titleHtml}
+            ${p.zhTitle ? `<div class="pub-zh-title pub-zh" lang="zh-Hant">${escapeHtml(p.zhTitle)}</div>` : ''}
             ${p.authors ? `<div class="pub-authors">${authorsHtml(p.authors)}</div>` : ''}
             <div class="pub-meta">${meta}</div>
+            ${p.zhBrief ? `<p class="pub-summary pub-zh" lang="zh-Hant">${escapeHtml(p.zhBrief)}</p>` : ''}
+            ${p.enBrief ? `<p class="pub-summary pub-en" lang="en">${escapeHtml(p.enBrief)}</p>` : ''}
           </div>
           <div class="pub-citations">
             <span class="pub-cite-count">${cites == null ? '—' : cites}</span>
