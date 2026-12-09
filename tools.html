@@ -686,6 +686,11 @@
   @media (min-width: 901px) {
     .footer-grid { grid-template-columns: 1fr 1fr 1fr 1.7fr 1.2fr 1fr; gap: 40px; }
   }
+  /* ============ PAPER BRIEFS (shared) ============ */
+  html[lang="en"] .pub-zh { display: none; }
+  html[lang="zh-Hant"] .pub-en { display: none; }
+  .pub-zh-title { font-size: 15px; font-weight: 700; line-height: 1.45; color: var(--jade); margin: 4px 0 6px; }
+  .pub-summary { font-size: 14px; line-height: 1.65; color: var(--forest-2); margin-top: 8px; max-width: 72ch; }
 </style>
 </head>
 <body>
@@ -763,6 +768,7 @@
       <div class="dropdown">
         <a href="tools.html#to-bim" data-i18n="nav.tools.to-bim">To BIM or Not To BIM</a>
         <a href="tools.html#circular-assessment" data-i18n="nav.tools.circular-assessment">Circular Building Assessment</a>
+        <a href="tools.html#ru-bers-studio" data-i18n="nav.tools.ru-bers-studio">Residential Energy Studio</a>
       </div>
     </li>
     <li><a href="index.html#contact" data-i18n="nav.contact">Contact</a></li>
@@ -836,6 +842,28 @@
         <p class="tool-context" data-i18n="tool.circular-assessment.context" data-i18n-html>Developed in the ABRI project <a href="project-abri114.html">The Study of Integrated Standardization and Digitalization Evaluation of Circular Building Design</a> (2025).</p>
         <div class="tool-actions">
           <a class="tool-btn primary" href="https://ytchang1988.github.io/circular-building-assessment/" target="_blank" rel="noopener" data-i18n="tool.circular-assessment.a1">Open the platform ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="tool-card" id="ru-bers-studio">
+      <div>
+        <a class="tool-shot" href="https://ytchang1988.github.io/ru-bers-studio/" target="_blank" rel="noopener"><img src="figures/tool-ru-bers-studio.webp" width="1600" height="895" alt="Floor-plan drawing step of the Residential Energy Studio, showing a demo dwelling and its window list" data-i18n-alt="tool.ru-bers-studio.alt" loading="lazy"></a>
+        <p class="tool-caption" data-i18n="tool.ru-bers-studio.caption">Floor-plan drawing step (built-in demo case).</p>
+      </div>
+      <div>
+        <div class="tool-type" data-i18n="tool.ru-bers-studio.type">Energy rating tool</div>
+        <h3 class="tool-name" data-i18n="tool.ru-bers-studio.name">Residential Energy Studio (住能所)</h3>
+        <p class="tool-desc" data-i18n="tool.ru-bers-studio.desc">A browser tool for estimating a home’s energy-efficiency rating with Taiwan’s RU-BERS method. Draw the floor plan with its walls, doors and windows; the tool generates the four elevations, walks you through the ventilation, shading and equipment data, then calculates room coefficients, the dwelling average and the efficiency grade.</p>
+        <ul class="tool-points">
+          <li data-i18n="tool.ru-bers-studio.p1">Five steps: draw, collect data, check, calculate, improve</li>
+          <li data-i18n="tool.ru-bers-studio.p2">Up to 7 floors, doors and windows at true scale, four elevations generated from the locked plan</li>
+          <li data-i18n="tool.ru-bers-studio.p3">Missing or conflicting data blocks the calculation, so every result traces back to its inputs</li>
+          <li data-i18n="tool.ru-bers-studio.p4">Runs on computers and tablets; guest drafts stay in your own browser</li>
+        </ul>
+        <p class="tool-tip" data-i18n="tool.ru-bers-studio.tip">Tip: open the built-in demo case first to see a finished floor plan.</p>
+        <p class="tool-context" data-i18n="tool.ru-bers-studio.context" data-i18n-html>A research tool for trial calculations based on the 2024 RU-BERS supplementary manual; results are not an official rating.</p>
+        <div class="tool-actions">
+          <a class="tool-btn primary" href="https://ytchang1988.github.io/ru-bers-studio/" target="_blank" rel="noopener" data-i18n="tool.ru-bers-studio.a1">Open the studio ↗</a>
         </div>
       </div>
     </article>
@@ -916,6 +944,7 @@
       <ul>
         <li><a href="tools.html#to-bim" data-i18n="nav.tools.to-bim">To BIM or Not To BIM</a></li>
         <li><a href="tools.html#circular-assessment" data-i18n="nav.tools.circular-assessment">Circular Building Assessment</a></li>
+        <li><a href="tools.html#ru-bers-studio" data-i18n="nav.tools.ru-bers-studio">Residential Energy Studio</a></li>
       </ul>
     </div>
     <div class="footer-col">
@@ -974,6 +1003,7 @@
       'footer.tools': 'Tools',
       'nav.tools.to-bim': 'To BIM or Not To BIM',
       'nav.tools.circular-assessment': 'Circular Building Assessment',
+      'nav.tools.ru-bers-studio': 'Residential Energy Studio',
       'nav.contact': 'Contact',
 
 
@@ -1006,6 +1036,18 @@
       'tool.circular-assessment.p3': 'LCC — construction cost plus discounted end-of-life costs and recovery value',
       'tool.circular-assessment.p4': 'Material flows from components to materials to waste codes',
       'tool.circular-assessment.a1': 'Open the platform ↗',
+      'tool.ru-bers-studio.type': 'Energy rating tool',
+      'tool.ru-bers-studio.name': 'Residential Energy Studio (住能所)',
+      'tool.ru-bers-studio.desc': 'A browser tool for estimating a home’s energy-efficiency rating with Taiwan’s RU-BERS method. Draw the floor plan with its walls, doors and windows; the tool generates the four elevations, walks you through the ventilation, shading and equipment data, then calculates room coefficients, the dwelling average and the efficiency grade.',
+      'tool.ru-bers-studio.alt': 'Floor-plan drawing step of the Residential Energy Studio, showing a demo dwelling and its window list',
+      'tool.ru-bers-studio.context': 'A research tool for trial calculations based on the 2024 RU-BERS supplementary manual; results are not an official rating.',
+      'tool.ru-bers-studio.tip': 'Tip: open the built-in demo case first to see a finished floor plan.',
+      'tool.ru-bers-studio.caption': 'Floor-plan drawing step (built-in demo case).',
+      'tool.ru-bers-studio.p1': 'Five steps: draw, collect data, check, calculate, improve',
+      'tool.ru-bers-studio.p2': 'Up to 7 floors, doors and windows at true scale, four elevations generated from the locked plan',
+      'tool.ru-bers-studio.p3': 'Missing or conflicting data blocks the calculation, so every result traces back to its inputs',
+      'tool.ru-bers-studio.p4': 'Runs on computers and tablets; guest drafts stay in your own browser',
+      'tool.ru-bers-studio.a1': 'Open the studio ↗',
 
       // Profile hero
       'people.photo.tag': 'Director',
@@ -1140,6 +1182,7 @@
       'footer.tools': '工具',
       'nav.tools.to-bim': 'To BIM or Not To BIM',
       'nav.tools.circular-assessment': '循環建築評估平台',
+      'nav.tools.ru-bers-studio': '住能所',
       'nav.contact': '聯絡我們',
 
 
@@ -1172,6 +1215,18 @@
       'tool.circular-assessment.p3': 'LCC：工程造價加上折現後的拆除、處理費用與回收價值',
       'tool.circular-assessment.p4': '物質流向：構件 → 材料 → 廢棄物代碼',
       'tool.circular-assessment.a1': '開啟評估平台 ↗',
+      'tool.ru-bers-studio.type': '能效試算工具',
+      'tool.ru-bers-studio.name': '住能所 Residential Energy Studio',
+      'tool.ru-bers-studio.desc': '依臺灣 RU-BERS 方法試算住宅能效等級的網頁工具。先畫出牆與門窗等平面，工具會產生四向立面，再逐項確認通風、遮陽與設備資料，最後計算各房間係數、整戶平均與能效分級。',
+      'tool.ru-bers-studio.alt': '住能所的平面繪製步驟，顯示示範住宅平面與門窗清單',
+      'tool.ru-bers-studio.context': '依 2024 年 RU-BERS 增訂手冊進行研究試算，結果不等同正式認證。',
+      'tool.ru-bers-studio.tip': '提示：可先按「開啟示範案例」，看一個已畫好的平面。',
+      'tool.ru-bers-studio.caption': '繪製圖面步驟（內建示範案例）。',
+      'tool.ru-bers-studio.p1': '五個步驟：繪製圖面、資料蒐集、檢核確認、能效試算、改善建議',
+      'tool.ru-bers-studio.p2': '最多 7 個樓層，門窗依真實比例，鎖定平面後自動產生四向立面',
+      'tool.ru-bers-studio.p3': '資料缺漏或矛盾時無法計算，每個結果都能追溯到輸入依據',
+      'tool.ru-bers-studio.p4': '支援電腦與平板；訪客草稿只存在你自己的瀏覽器',
+      'tool.ru-bers-studio.a1': '開啟住能所 ↗',
 
       // Profile hero
       'people.photo.tag': '主持人',
